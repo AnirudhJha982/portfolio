@@ -5,8 +5,13 @@ import { technicalSkills } from "@/data/portfolioData";
 import { SectionHeader } from "../ui/SectionHeader";
 import { TechIcon } from "./TechIcon";
 import { Layers, Terminal, Database, Code, Wrench, BookOpen, Check } from "lucide-react";
+import { SkillCategoryData } from "@/lib/db";
 
-export function Skills() {
+interface SkillsProps {
+  skillsData?: SkillCategoryData[];
+}
+
+export function Skills({ skillsData }: SkillsProps) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
   const categoryIcons: Record<string, React.ReactNode> = {
@@ -18,12 +23,22 @@ export function Skills() {
     "Core Computer Science": <BookOpen className="w-4 h-4 text-fuchsia-400" />,
   };
 
-  const categories = ["All", ...technicalSkills.map((c) => c.title)];
+  const defaultCategories: SkillCategoryData[] = technicalSkills.map((c, i) => ({
+    id: `cat-${i}`,
+    title: c.title,
+    description: c.description,
+    order: i,
+    skills: c.skills.map((s) => ({ name: s.name, icon: s.icon, visible: true })),
+  }));
+
+  const categoriesList = skillsData?.length ? skillsData : defaultCategories;
+
+  const categories = ["All", ...categoriesList.map((c) => c.title)];
 
   const displayedCategories =
     activeCategory === "All"
-      ? technicalSkills
-      : technicalSkills.filter((c) => c.title === activeCategory);
+      ? categoriesList
+      : categoriesList.filter((c) => c.title === activeCategory);
 
   return (
     <section id="skills" className="py-20 lg:py-28 relative">
@@ -55,7 +70,7 @@ export function Skills() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {displayedCategories.map((category) => (
             <div
-              key={category.title}
+              key={category.id || category.title}
               className="rounded-2xl bg-[#090d16] border border-slate-800/90 p-6 flex flex-col justify-between hover:border-slate-700/90 hover:shadow-xl hover:shadow-blue-950/20 transition-all duration-300"
             >
               <div>
@@ -75,17 +90,19 @@ export function Skills() {
 
                 {/* Skill Badges with Icons */}
                 <div className="flex flex-wrap gap-2.5">
-                  {category.skills.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="group flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-blue-500/40 hover:bg-slate-850 transition-all cursor-default"
-                    >
-                      <TechIcon name={skill.icon || skill.name} className="w-4 h-4 flex-shrink-0" />
-                      <span className="text-xs font-medium text-slate-300 group-hover:text-white transition-colors">
-                        {skill.name}
-                      </span>
-                    </div>
-                  ))}
+                  {category.skills
+                    .filter((s) => s.visible !== false)
+                    .map((skill) => (
+                      <div
+                        key={skill.name}
+                        className="group flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-blue-500/40 hover:bg-slate-850 transition-all cursor-default"
+                      >
+                        <TechIcon name={skill.icon || skill.name} className="w-4 h-4 flex-shrink-0" />
+                        <span className="text-xs font-medium text-slate-300 group-hover:text-white transition-colors">
+                          {skill.name}
+                        </span>
+                      </div>
+                    ))}
                 </div>
               </div>
 
@@ -100,4 +117,3 @@ export function Skills() {
     </section>
   );
 }
-

@@ -1,0 +1,2146 @@
+{
+  "admin": {
+    "username": "admin",
+    "salt": "aba244ed59f4cc08c04e3d163306adbc",
+    "passwordHash": "bba1e27ecca143a7ca95f07481e4008b5cef787f7c0f7fc32c16f0bcac08121b9df8851df78036499e2acd8e905319143dae533e5fd7dbe0ad123bb3a6620ad7",
+    "updatedAt": "2026-11-23T17:05:22.956Z"
+  },
+  "draft": {
+    "profile": {
+      "name": "Anirudh Rishi",
+      "role": "Full-Stack Web Developer & SDE Intern Candidate",
+      "title": "Computer Science Undergraduate | Full-Stack Developer",
+      "location": "Haldia, West Bengal, India",
+      "phone": "7856060773",
+      "email": "jhaanirudh982@gmail.com",
+      "linkedin": "https://linkedin.com/in/anirudh-rishi",
+      "github": "https://github.com/AnirudhJha982",
+      "bio": "Computer Science student at Haldia Institute of Technology focused on architecting scalable full-stack web applications, constraint-based optimization systems, and practical digital solutions.",
+      "fullBio": "I'm a Computer Science undergraduate at Haldia Institute of Technology with practical experience developing responsive web applications, API-driven platforms and software solutions.\n\nMy development experience includes React, Next.js, TypeScript, Python and MongoDB. I enjoy solving practical engineering problems, exploring system design and transforming ideas into functional products.\n\nI've collaborated on hackathon projects, contributed to technical initiatives and worked on projects involving intelligent scheduling, agricultural technology and web application development.",
+      "careerObjective": "Seeking Software Development Intern / Web Development Intern opportunities where I can apply my full-stack engineering skills, algorithmic problem-solving, and team collaboration experience to build high-impact production software."
+    },
+    "hero": {
+      "headlineLine1": "Building Digital Experiences.",
+      "headlineLine2": "Solving Real-World Problems.",
+      "subheadline": "I'm Anirudh Rishi, a Computer Science undergraduate and developer passionate about building scalable web applications, intelligent software solutions and meaningful digital products.",
+      "availabilityBadge": "Open for SDE / Web Dev Internships",
+      "showAvailability": true,
+      "ctaResumeText": "Download Resume",
+      "ctaContactText": "Contact Me",
+      "showTerminalVisual": true,
+      "backgroundStyle": "glow-mesh"
+    },
+    "about": {
+      "narrative": [
+        "I'm a Computer Science undergraduate at Haldia Institute of Technology with practical experience developing responsive web applications, API-driven platforms and software solutions.",
+        "My development experience includes React, Next.js, TypeScript, Python and MongoDB. I enjoy solving practical engineering problems, exploring system design and transforming ideas into functional products.",
+        "I've collaborated on hackathon projects, contributed to technical initiatives and worked on projects involving intelligent scheduling, agricultural technology and web application development."
+      ],
+      "highlights": [
+        {
+          "id": "full-stack",
+          "title": "Full-Stack Development",
+          "description": "Building end-to-end applications with modern frontend frameworks (Next.js, React, TypeScript) and robust backends (Python, Flask, Next.js APIs, MongoDB, SQLite).",
+          "icon": "Code2",
+          "badge": "Core Engineering"
+        },
+        {
+          "id": "problem-solving",
+          "title": "Problem Solving",
+          "description": "Tackling complex algorithmic challenges, constraint satisfaction problems with Google OR-Tools CP-SAT, and structured data structures in C and Python.",
+          "icon": "Cpu",
+          "badge": "Algorithms & Optimization"
+        },
+        {
+          "id": "collaboration",
+          "title": "Hackathon & Team Collaboration",
+          "description": "Thriving in high-intensity hackathons (Smart India Hackathon, IIT Bhubaneswar Finals), delivering production-grade architectures within tight deadlines alongside multidisciplinary teams.",
+          "icon": "Users2",
+          "badge": "Proven Team Player"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "id": "cat-1",
+        "title": "Programming Languages",
+        "description": "Foundational and modern languages for systems and web",
+        "skills": [
+          {
+            "name": "C",
+            "icon": "c",
+            "visible": true
+          },
+          {
+            "name": "Python",
+            "icon": "python",
+            "visible": true
+          },
+          {
+            "name": "JavaScript",
+            "icon": "javascript",
+            "visible": true
+          },
+          {
+            "name": "TypeScript",
+            "icon": "typescript",
+            "visible": true
+          }
+        ],
+        "order": 1
+      },
+      {
+        "id": "cat-2",
+        "title": "Frontend Development",
+        "description": "Component-driven, responsive and accessible user interfaces",
+        "skills": [
+          {
+            "name": "React.js",
+            "icon": "react",
+            "visible": true
+          },
+          {
+            "name": "Next.js",
+            "icon": "nextjs",
+            "visible": true
+          },
+          {
+            "name": "HTML5",
+            "icon": "html5",
+            "visible": true
+          },
+          {
+            "name": "CSS3",
+            "icon": "css3",
+            "visible": true
+          },
+          {
+            "name": "Vite",
+            "icon": "vite",
+            "visible": true
+          }
+        ],
+        "order": 2
+      },
+      {
+        "id": "cat-3",
+        "title": "Backend Development",
+        "description": "API design, business logic and service architectures",
+        "skills": [
+          {
+            "name": "Flask",
+            "icon": "flask",
+            "visible": true
+          },
+          {
+            "name": "Next.js API Routes",
+            "icon": "nextjs",
+            "visible": true
+          },
+          {
+            "name": "REST API Integration",
+            "icon": "api",
+            "visible": true
+          }
+        ],
+        "order": 3
+      },
+      {
+        "id": "cat-4",
+        "title": "Databases & ORMs",
+        "description": "Document and relational data modeling and querying",
+        "skills": [
+          {
+            "name": "MongoDB",
+            "icon": "mongodb",
+            "visible": true
+          },
+          {
+            "name": "MongoDB Atlas",
+            "icon": "mongodb",
+            "visible": true
+          },
+          {
+            "name": "Mongoose",
+            "icon": "mongoose",
+            "visible": true
+          },
+          {
+            "name": "SQLAlchemy",
+            "icon": "python",
+            "visible": true
+          },
+          {
+            "name": "SQLite",
+            "icon": "sqlite",
+            "visible": true
+          }
+        ],
+        "order": 4
+      },
+      {
+        "id": "cat-5",
+        "title": "Tools & Technologies",
+        "description": "Developer tooling, solvers, deployment and mobile wrappers",
+        "skills": [
+          {
+            "name": "Git",
+            "icon": "git",
+            "visible": true
+          },
+          {
+            "name": "GitHub",
+            "icon": "github",
+            "visible": true
+          },
+          {
+            "name": "Vercel",
+            "icon": "vercel",
+            "visible": true
+          },
+          {
+            "name": "Capacitor",
+            "icon": "capacitor",
+            "visible": true
+          },
+          {
+            "name": "Google OR-Tools (CP-SAT)",
+            "icon": "google",
+            "visible": true
+          }
+        ],
+        "order": 5
+      },
+      {
+        "id": "cat-6",
+        "title": "Core Computer Science",
+        "description": "Engineering fundamentals for long-term technical excellence",
+        "skills": [
+          {
+            "name": "Data Structures",
+            "icon": "binary",
+            "visible": true
+          },
+          {
+            "name": "Object-Oriented Programming",
+            "icon": "boxes",
+            "visible": true
+          },
+          {
+            "name": "DBMS",
+            "icon": "database",
+            "visible": true
+          },
+          {
+            "name": "Problem Solving",
+            "icon": "puzzle",
+            "visible": true
+          }
+        ],
+        "order": 6
+      }
+    ],
+    "projects": [
+      {
+        "id": "campusos-ai",
+        "title": "CampusOS AI",
+        "subtitle": "Intelligent Campus Scheduling & Dynamic Venue Allocation Platform",
+        "category": "Optimization & AI",
+        "description": "An intelligent campus management and academic timetabling engine engineered for high-constraint institutional scheduling with zero hard violations.",
+        "detailedDescription": "CampusOS AI (developed as VetoGrid for the Chitkara & IIT Bhubaneswar Tournament Challenge) is an automated academic timetabling and venue allocation platform. It models complex multi-dimensional constraints—including professor availability, room capacities, course dependencies, lab requirements, and student cohort overlaps—using Google OR-Tools CP-SAT constraint programming solver to output mathematically optimal, clash-free schedules in seconds.",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Python",
+          "SQLAlchemy",
+          "SQLite",
+          "Google OR-Tools (CP-SAT)",
+          "Docker",
+          "Tailwind CSS"
+        ],
+        "problemSolved": "Manual academic scheduling in universities requires hundreds of human hours, frequently introduces room clashes, violates faculty constraints, and fails under sudden disruptions. CampusOS AI automates this NP-hard problem through constraint programming, cutting generation time from weeks to seconds while guaranteeing zero hard violations.",
+        "keyFeatures": [
+          "Automated Timetable Generation with Google OR-Tools CP-SAT solver",
+          "Constraint-based multi-tier optimization (hard & soft penalty minimization)",
+          "Dynamic faculty availability and classroom capacity allocation",
+          "Conflict-free examination and practical lab scheduling",
+          "Real-time venue booking and emergency relocation management",
+          "Interactive administrative dashboard with heatmaps and filterable grids",
+          "Multi-role access for Administrators, Faculty, Students, and Venue Managers",
+          "Disruption management engine to handle teacher absences with minimal schedule ripple"
+        ],
+        "individualContribution": [
+          "Designed and implemented the interactive Next.js timetable visualization grid with drag-and-drop clash indicators.",
+          "Integrated Python CP-SAT backend solver endpoints with Next.js frontend via typed REST API calls.",
+          "Engineered responsive administrative dashboards with role-based view modes (Admin, Faculty, Student, Venue).",
+          "Co-developed soft penalty evaluation metrics achieving optimal benchmark score (339 soft penalty, 0 hard violations) at IIT Bhubaneswar tournament."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Scheduling with hundreds of overlapping faculty and classroom constraints is an NP-hard combinatorial problem that quickly leads to state space explosion.",
+            "decision": "Formulated the problem mathematically using Google OR-Tools CP-SAT (Constraint Programming - Satisfiability) with Boolean indicators for time-room-slot assignments instead of naive backtracking.",
+            "impact": "Reduced solve time to under 15 seconds for an entire department while ensuring mathematical guarantee of zero hard clashes."
+          },
+          {
+            "challenge": "Displaying a multi-year, multi-section schedule in the browser caused DOM bloat and scroll stuttering on lower-end devices.",
+            "decision": "Implemented virtualized weekly grid matrices with client-side memoization and filtering by department, faculty, and room.",
+            "impact": "Smooth 60fps rendering even with hundreds of concurrent slots and immediate responsive view switching."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/IITBBS-Final",
+        "liveUrl": "https://routinetable.vercel.app",
+        "featured": true,
+        "achievementBadge": "Final Round at IIT Bhubaneswar",
+        "stats": [
+          {
+            "label": "Hard Violations",
+            "value": "0 (Guaranteed)"
+          },
+          {
+            "label": "Soft Penalty",
+            "value": "339 (Optimal)"
+          },
+          {
+            "label": "Generation Time",
+            "value": "< 15s"
+          },
+          {
+            "label": "Tournament Roles",
+            "value": "4 Authenticated"
+          }
+        ],
+        "metricsSummary": "Validated at IIT Bhubaneswar with 0 Hard Violations and 339 Soft Penalty",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "OR-Tools",
+          "Python",
+          "Algorithms",
+          "AI Engine"
+        ],
+        "previewGradient": "from-blue-600/30 via-indigo-600/20 to-purple-800/30",
+        "slug": "campusos-ai",
+        "status": "published",
+        "order": 1
+      },
+      {
+        "id": "mandi-marg",
+        "title": "Kisan Portal — Mandi Marg",
+        "subtitle": "Smart Digital Procurement & Farmer Logistics Platform",
+        "category": "Full-Stack",
+        "description": "A digital agricultural procurement platform connecting farmers with procurement centers, enabling slot booking, live token queue tracking, and 23-language accessibility.",
+        "detailedDescription": "Mandi Marg is designed to bridge the gap between agricultural producers and government / cooperative procurement centres. It streamlines agricultural supply chain logistics by replacing chaotic physical queues with deterministic slot booking, digital tokens, live queue tracking, payment transparency, and an IVR-compatible structure for non-smartphone users.",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "MongoDB Atlas",
+          "Mongoose",
+          "Tailwind CSS",
+          "Lucide React"
+        ],
+        "problemSolved": "Indian farmers face long transit delays, exploitation by intermediaries, lack of price transparency, language barriers, and unpredictable waiting days at mandis. Mandi Marg provides scheduled time-slot procurement, transparent pricing, and complete vernacular language accessibility.",
+        "keyFeatures": [
+          "Comprehensive Farmer Procurement Workflows (Registration, Crop Selection, Centre Search)",
+          "Native Multilingual Interface supporting 23 locales (English and 22 official Indian languages)",
+          "Digital Token Generation with QR codes and SMS fallback",
+          "Real-time Mandi Queue Tracking and slot availability monitor",
+          "Direct Procurement and Payment Status tracking dashboard",
+          "Farmer Grievance Redressal and feedback mechanism",
+          "IVR system compatibility architecture for feature-phone accessibility",
+          "Centre management dashboard for Mandi operators to verify arriving consignments"
+        ],
+        "individualContribution": [
+          "Spearheaded the 23-language localization architecture, implementing dynamic dictionary loaders for all 22 official Indian languages.",
+          "Engineered responsive farmer onboarding flows and crop booking step-by-step form wizards.",
+          "Designed the MongoDB database schemas for farmers, procurement centres, time slots, and tokens.",
+          "Helped present and qualify the solution through the college-level Smart India Hackathon round."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Supporting 23 Indian languages without degrading client-side bundle size and performance.",
+            "decision": "Implemented modular locale chunking and dynamic JSON message loading so that only the selected language's translations are loaded on demand.",
+            "impact": "Zero bundle penalty for unused languages and instant language switching without page reloads."
+          },
+          {
+            "challenge": "Handling concurrent token bookings for the same time slot at high-volume procurement centres.",
+            "decision": "Employed atomic MongoDB findOneAndUpdate operations with capacity counter checks to prevent overbooking.",
+            "impact": "Guaranteed strict slot capacity compliance with zero double-booked tokens during peak harvest simulations."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/Mandi-Marg",
+        "liveUrl": "https://mandi-marg.vercel.app",
+        "featured": true,
+        "achievementBadge": "SIH College Round Qualifier",
+        "stats": [
+          {
+            "label": "Supported Locales",
+            "value": "23 Languages"
+          },
+          {
+            "label": "Booking Workflow",
+            "value": "3 Steps"
+          },
+          {
+            "label": "Database",
+            "value": "MongoDB Atlas"
+          },
+          {
+            "label": "Accessibility",
+            "value": "Web + IVR Concept"
+          }
+        ],
+        "metricsSummary": "Qualified Smart India Hackathon College Level with 23 Locales Supported",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "MongoDB",
+          "i18n",
+          "SIH Qualifier",
+          "Social Impact"
+        ],
+        "previewGradient": "from-emerald-600/30 via-teal-600/20 to-cyan-800/30",
+        "slug": "mandi-marg",
+        "status": "published",
+        "order": 2
+      },
+      {
+        "id": "agrilens",
+        "title": "AGRILENS",
+        "subtitle": "AI-Powered Onion Quality Assessment & Grading System",
+        "category": "Full-Stack",
+        "description": "An agricultural technology solution focused on digitizing onion quality inspection, automated defect detection, and standardized grading workflows.",
+        "detailedDescription": "AGRILENS revolutionizes agricultural post-harvest quality assessment by digitizing onion grading workflows. Built with Next.js 16, React 19, TypeScript, and MongoDB, it provides a centralized platform for procurement inspection stations, quality graders, and centre managers to conduct standardised inspections, record defect ratios, and generate auditable batch grading certificates.",
+        "technologies": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "MongoDB",
+          "Mongoose",
+          "Tailwind CSS v4",
+          "Lucide React",
+          "Grading Engine Test Harness"
+        ],
+        "problemSolved": "Manual onion quality grading is subjective, slow, prone to human error, and causes financial disputes between farmers and buyers. AGRILENS replaces manual subjectivity with standardized grading algorithms, automated defect tracking, and instant digital inspection reports.",
+        "keyFeatures": [
+          "Centralized Quality Inspection Dashboard with real-time station metrics",
+          "Standardized New Inspection Workflow with batch size, moisture, and defect inputs",
+          "Automated Quality Grade Calculation (Grade A, B, C, Reject) based on defined tolerance thresholds",
+          "Comprehensive Historical Inspection Logs and searchable batch archives",
+          "Printable Inspection Reports and grading certificates for mandi transactions",
+          "Procurement Centre Management and inspector accountability audit trail",
+          "User role management for Inspectors, Quality Supervisors, and Centre Admins",
+          "Dedicated test suite (`tests/grading-engine.test.ts`) validating grading logic against edge cases"
+        ],
+        "individualContribution": [
+          "Built the full-stack inspection workflow and real-time dashboard using Next.js 16 App Router and Tailwind CSS.",
+          "Developed the grading evaluation logic and wrote automated unit tests in TypeScript to verify classification accuracy.",
+          "Architected the MongoDB Mongoose schemas for inspection batches, quality scores, and centre registries.",
+          "Contributed to pitch preparation and technical demonstration, qualifying through the SIH college round."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Ensuring consistent grading outputs across differing batch sample sizes and conflicting defect attributes.",
+            "decision": "Formulated a deterministic, weighted scoring algorithm with threshold gates for critical defects (e.g., rot, sprouting) and covered it with comprehensive automated test suites.",
+            "impact": "Achieved 100% test coverage for grading calculations with reproducible classifications across all trials."
+          },
+          {
+            "challenge": "Managing image uploads and inspection logs in remote rural procurement hubs with intermittent connectivity.",
+            "decision": "Implemented optimistic UI updates and robust error boundaries so inspection data could be completed without losing state.",
+            "impact": "Resilient inspector experience with fast response times and zero recorded session data loss."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/Techatron",
+        "liveUrl": "https://techatron-ruddy.vercel.app/",
+        "featured": true,
+        "achievementBadge": "SIH College Round Qualifier",
+        "stats": [
+          {
+            "label": "Grading Tiers",
+            "value": "4 Classifications"
+          },
+          {
+            "label": "Framework",
+            "value": "Next.js 16 / React 19"
+          },
+          {
+            "label": "Test Harness",
+            "value": "Automated Suite"
+          },
+          {
+            "label": "Impact",
+            "value": "Mandi Quality Standard"
+          }
+        ],
+        "metricsSummary": "Standardized Agri Quality Grading with Automated Test Suite",
+        "tags": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "MongoDB",
+          "Quality Inspection",
+          "SIH Qualifier"
+        ],
+        "previewGradient": "from-amber-600/30 via-orange-600/20 to-red-800/30",
+        "slug": "agrilens",
+        "status": "published",
+        "order": 3
+      },
+      {
+        "id": "sudoku-master",
+        "title": "Sudoku Master",
+        "subtitle": "Progressive Cross-Platform Sudoku Engine & 200-Level Campaign",
+        "category": "Mobile & Web",
+        "description": "A progressive Sudoku application featuring intelligent puzzle verification, unique solution solvers, deterministic daily challenges, and Android packaging via Capacitor.",
+        "detailedDescription": "Sudoku Master is a mobile-first, high-performance logic puzzle application crafted with React, TypeScript, Vite, and Capacitor. Designed to demonstrate strong foundational data structure skills and cross-platform architecture, it includes a recursive backtracking puzzle generator that guarantees solution uniqueness, 5 distinct difficulty levels, a 200-level progressive campaign, and full offline PWA capabilities.",
+        "technologies": [
+          "React.js",
+          "TypeScript",
+          "Vite",
+          "Progressive Web App (PWA)",
+          "Capacitor",
+          "HTML5 Canvas / CSS3",
+          "Local Persistence"
+        ],
+        "problemSolved": "Many casual puzzle games suffer from ambiguous multi-solution puzzles, intrusive ads, heavy battery drain, and lack of offline reliability. Sudoku Master provides a lightweight, mathematically verified, pure offline experience packaged for both web and Android.",
+        "keyFeatures": [
+          "Five Balanced Difficulty Levels: Beginner, Easy, Medium, Hard, Expert",
+          "Recursive Backtracking Algorithm with Puzzle Uniqueness Verification",
+          "Deterministic Daily Challenge generated from calendar date seed",
+          "200-Level Progressive Campaign with ascending complexity and star ratings",
+          "Smart Hint Engine highlighting logically deducible candidate cells without revealing entire answers",
+          "Progressive Web App (PWA) with service workers for 100% offline gameplay",
+          "Capacitor Mobile Packaging ready for native Android APK distribution",
+          "Full Game State Persistence with undo/redo stack, pencil notes, and timer"
+        ],
+        "individualContribution": [
+          "Engineered the core Sudoku solver and generator algorithms in TypeScript using recursive backtracking with bitmasks.",
+          "Configured Capacitor bridge to build and package native Android APKs from the single web codebase.",
+          "Designed the responsive tactile numeric keypad and cell highlighting system for desktop keyboard and mobile touch.",
+          "Implemented PWA service worker caching and offline IndexedDB game state synchronization."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Generating valid Sudoku boards with exactly one unique solution in real-time without freezing the UI thread.",
+            "decision": "Implemented an optimized backtracking solver that counts solutions up to 2, terminating early if multiple solutions exist, combined with web worker background generation.",
+            "impact": "Guaranteed single-solution boards generated in under 120ms with silky smooth 60fps UI responsiveness."
+          },
+          {
+            "challenge": "Providing a seamless native feel across both mobile screens and desktop browsers.",
+            "decision": "Used Capacitor plugins for native haptics on mobile, coupled with full keyboard arrow and number hotkeys for desktop power users.",
+            "impact": "Unified cross-platform UX with zero separate codebases for Web, PWA, and Android."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982",
+        "liveUrl": "https://anirudhjha982.github.io/Calculator/",
+        "featured": true,
+        "achievementBadge": "PWA + Capacitor Android",
+        "stats": [
+          {
+            "label": "Campaign Levels",
+            "value": "200 Stages"
+          },
+          {
+            "label": "Difficulty Tiers",
+            "value": "5 Levels"
+          },
+          {
+            "label": "Packaging",
+            "value": "PWA + Capacitor"
+          },
+          {
+            "label": "Verification",
+            "value": "Unique Solution Proof"
+          }
+        ],
+        "metricsSummary": "Cross-Platform Logic Engine with 200 Campaign Levels and PWA Offline Support",
+        "tags": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "Capacitor",
+          "PWA",
+          "Algorithms"
+        ],
+        "previewGradient": "from-violet-600/30 via-purple-600/20 to-fuchsia-800/30",
+        "slug": "sudoku-master",
+        "status": "published",
+        "order": 4
+      },
+      {
+        "id": "railway-information-system",
+        "title": "Railway Information System",
+        "subtitle": "Real-Time Train Assistant & Ticket Documentation Engine",
+        "category": "Systems & API",
+        "description": "A railway information web application that retrieves live train status, PNR verification, fare inquiries, and generates printable PDF ticket documentation.",
+        "detailedDescription": "Railway Information System is a full-featured travel assistant built with Python, Flask, and RESTful API integrations (IRCTC RapidAPI). It empowers passengers to inspect live PNR statuses, check train schedules between stations, review coach seating availability, compare class fares, and export clean formatted PDF documentation of their journey details.",
+        "technologies": [
+          "Python",
+          "Flask",
+          "REST APIs (IRCTC RapidAPI)",
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "PDF Generation Engine",
+          "Render Cloud"
+        ],
+        "problemSolved": "Government railway portals often suffer from server timeouts, cluttered interfaces, and difficult ticket export options. This assistant offers a streamlined, fast-loading, mobile-friendly interface focused strictly on essential passenger inquiries and instant PDF ticket generation.",
+        "keyFeatures": [
+          "Real-Time PNR Status Verification with passenger seat allocation breakdown",
+          "Live Train Schedule & Route Inspection with station arrival/departure timestamps",
+          "Train Search Between Stations with multi-class fare comparison",
+          "Live Seat Availability and waiting list status tracking",
+          "Automated PDF Ticket Information Generator for offline travel proof and printing",
+          "Responsive, clean UI styled for quick queries on mobile devices",
+          "Server-side error handling for third-party API rate limits and network latency"
+        ],
+        "individualContribution": [
+          "Developed the backend Flask routing, API caching layer, and data sanitization pipelines.",
+          "Integrated rapid transit endpoints through IRCTC RapidAPI, mapping raw JSON responses into clean client views.",
+          "Built client-side print and PDF formatting templates with responsive CSS.",
+          "Configured automated deployment and environment configuration on Render cloud."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Third-party railway API response schemas were deeply nested, inconsistent, and occasionally timed out.",
+            "decision": "Built a defensive parsing layer in Python with structured fallback models and server-side in-memory caching for frequent route inquiries.",
+            "impact": "Eliminated client-side crashes and reduced outbound API consumption by 40% on repeated queries."
+          },
+          {
+            "challenge": "Generating clean printable tickets across different browser print dialogs.",
+            "decision": "Designed dedicated CSS `@media print` stylesheets and a server-side PDF generation utility.",
+            "impact": "Crisp, standard one-page printable boarding summaries matching official formatting guidelines."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/Railway-Information-System",
+        "liveUrl": "https://railway-information-system-g5xl.onrender.com",
+        "featured": true,
+        "achievementBadge": "Live Production on Render",
+        "stats": [
+          {
+            "label": "Backend",
+            "value": "Python Flask"
+          },
+          {
+            "label": "API Provider",
+            "value": "IRCTC RapidAPI"
+          },
+          {
+            "label": "Export",
+            "value": "PDF & Print Engine"
+          },
+          {
+            "label": "Hosting",
+            "value": "Render Cloud"
+          }
+        ],
+        "metricsSummary": "Real-Time PNR, Schedule & Ticket Export Engine with Python Flask",
+        "tags": [
+          "Python",
+          "Flask",
+          "REST APIs",
+          "PDF Generation",
+          "Render",
+          "Web App"
+        ],
+        "previewGradient": "from-cyan-600/30 via-blue-600/20 to-sky-800/30",
+        "slug": "railway-information-system",
+        "status": "published",
+        "order": 5
+      },
+      {
+        "id": "ipl-ai-akinator",
+        "title": "IPL AI Akinator",
+        "subtitle": "AI-Powered Cricket Guessing Engine with Dynamic Decision Trees",
+        "category": "Optimization & AI",
+        "description": "An intelligent interactive guessing game that deduces IPL cricketers through adaptive dynamic questions, dataset filtering, and Gemini AI integration.",
+        "detailedDescription": "IPL AI Akinator combines structured statistical sports datasets with Google's Gemini API to create an interactive 20-questions guessing game. The system dynamically evaluates player attributes (batting style, bowling hand, franchise history, national team, career milestones) to formulate optimal discriminating questions that narrow down candidates in the minimum number of turns.",
+        "technologies": [
+          "React.js",
+          "TypeScript",
+          "Gemini API",
+          "Tailwind CSS",
+          "Vite",
+          "Decision Tree Algorithms"
+        ],
+        "problemSolved": "Traditional quiz games use static, hardcoded question paths that quickly feel repetitive. IPL AI Akinator uses dynamic decision evaluation and LLM prompting to create an unpredictable, intelligent conversational experience with deep cricket domain knowledge.",
+        "keyFeatures": [
+          "Dynamic Question Generation adapting in real-time to user answers (Yes / No / Don't Know / Probably)",
+          "Curated Dataset spanning modern and historical IPL cricketers with rich statistical tags",
+          "Gemini API integration for witty, engaging conversational personality and persona banter",
+          "Confidence meter dynamically recalculating candidate probabilities after each answer",
+          "Reveal screen with full player stats card and match highlights",
+          "Full mobile-responsive interactive layout with animated transitions"
+        ],
+        "individualContribution": [
+          "Engineered the dynamic filtering algorithm that calculates information entropy across player attributes.",
+          "Integrated Gemini API for natural-language question formulation and dynamic victory/defeat dialogues.",
+          "Designed the responsive UI with cricket-themed dark styling and smooth state transitions."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Minimizing Gemini API latency while keeping questions relevant and non-repetitive.",
+            "decision": "Used local client-side dataset attribute reduction first, only calling the AI model for synthesized persona dialogue and tie-breaker questions.",
+            "impact": "Instant question transitions (<100ms) with zero latency hiccups during gameplay."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/ipl-ai-akinator",
+        "liveUrl": "https://ipl-ai-akinator-5ayt.vercel.app",
+        "featured": false,
+        "stats": [
+          {
+            "label": "AI Integration",
+            "value": "Gemini API"
+          },
+          {
+            "label": "Stack",
+            "value": "React + TypeScript"
+          },
+          {
+            "label": "Algorithm",
+            "value": "Entropy Minimization"
+          }
+        ],
+        "tags": [
+          "React",
+          "TypeScript",
+          "Gemini API",
+          "Vite",
+          "AI Game"
+        ],
+        "previewGradient": "from-yellow-600/30 via-amber-600/20 to-orange-800/30",
+        "slug": "ipl-ai-akinator",
+        "status": "published",
+        "order": 6
+      },
+      {
+        "id": "memora",
+        "title": "MEMORA",
+        "subtitle": "Digital Memory Layer & Contextual Navigation for Physical Spaces",
+        "category": "Full-Stack",
+        "description": "A living digital memory layer combining indoor navigation, contextual AI notes, and community knowledge to make physical spaces searchable and intelligent.",
+        "detailedDescription": "MEMORA is an interactive platform built with Next.js, TypeScript, and Framer Motion that digitizes physical venues (campuses, exhibitions, libraries). It overlays an interactive map with search, contextual notes, real-time updates, and community memory pins.",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Framer Motion",
+          "Tailwind CSS",
+          "Lucide React",
+          "Canvas Confetti"
+        ],
+        "problemSolved": "Large academic and exhibition venues lack granular indoor navigation and contextual institutional memory, making orientation difficult for new visitors.",
+        "keyFeatures": [
+          "Interactive spatial navigation map with point-of-interest markers",
+          "Contextual memory pins with rich media and historical details",
+          "Live announcements and venue status updates",
+          "Searchable indoor directory with shortest path hints"
+        ],
+        "individualContribution": [
+          "Designed the interactive map interface and smooth spatial transition animations using Framer Motion.",
+          "Architected the TypeScript state management for indoor markers and user location simulation."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Rendering fluid indoor maps and interactive nodes without heavy external map SDK overhead.",
+            "decision": "Engineered a lightweight custom SVG spatial coordinate system with Framer Motion pan/zoom gestures.",
+            "impact": "Lightweight bundle (<50kB map engine) with crisp vector rendering on all screen sizes."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/MEMORA-Digital-Memory-for-Places",
+        "liveUrl": "https://memora-digital-memory-for-places.vercel.app",
+        "featured": false,
+        "stats": [
+          {
+            "label": "Engine",
+            "value": "Next.js + SVG"
+          },
+          {
+            "label": "Animations",
+            "value": "Framer Motion"
+          },
+          {
+            "label": "Architecture",
+            "value": "Indoor Spatial Mapping"
+          }
+        ],
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "Framer Motion",
+          "Spatial UI"
+        ],
+        "previewGradient": "from-pink-600/30 via-rose-600/20 to-purple-800/30",
+        "slug": "memora",
+        "status": "published",
+        "order": 7
+      }
+    ],
+    "experience": [
+      {
+        "id": "exp-1",
+        "organization": "Computer Society of India — HIT Student Chapter",
+        "role": "Web Developer",
+        "period": "2025 – Present",
+        "type": "Technical Society",
+        "description": "Contributing to web development initiatives, technical events, and portal maintenance for the student chapter community.",
+        "highlights": [
+          "Collaborate with the technical team to build and maintain web interfaces for student events and workshops.",
+          "Promote modern web development standards and open-source practices across the student chapter.",
+          "Assist in technical workshops introducing web technologies and version control to junior peers."
+        ],
+        "skills": [
+          "React.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "Git",
+          "Team Collaboration"
+        ],
+        "current": true
+      },
+      {
+        "id": "exp-2",
+        "organization": "Hackathon Development & Team Collaborations",
+        "role": "Frontend Developer / Core Contributor",
+        "period": "2025 – Present",
+        "type": "Hackathon Team",
+        "description": "Core developer and contributor across high-pressure institutional and national hackathons, shipping full-stack prototypes.",
+        "highlights": [
+          "Engineered the frontend and routine visualization for CampusOS AI / VetoGrid at the IIT Bhubaneswar final round challenge.",
+          "Architected the 23-language multilingual interface for Kisan Portal (Mandi Marg), qualifying at the college SIH stage.",
+          "Implemented automated quality classification dashboards and inspection workflows for AGRILENS at SIH college round."
+        ],
+        "skills": [
+          "Next.js",
+          "TypeScript",
+          "Google OR-Tools",
+          "MongoDB",
+          "Mongoose",
+          "UI/UX Design"
+        ],
+        "current": true
+      },
+      {
+        "id": "exp-3",
+        "organization": "Eklavya Initiative",
+        "role": "Volunteer",
+        "period": "2025",
+        "type": "Volunteer Initiative",
+        "description": "Supported educational empowerment initiatives for underprivileged students from rural communities.",
+        "highlights": [
+          "Conducted foundational computer literacy and STEM awareness sessions for rural schoolchildren.",
+          "Mentored students in foundational math and logical reasoning through interactive activities.",
+          "Contributed to community outreach planning and resource distribution drives."
+        ],
+        "skills": [
+          "Community Mentorship",
+          "Communication",
+          "Leadership",
+          "Social Impact"
+        ],
+        "current": false
+      }
+    ],
+    "achievements": [
+      {
+        "id": "sih-agrilens",
+        "title": "Smart India Hackathon (SIH) — College Round Qualifier",
+        "category": "Hackathon",
+        "organization": "Ministry of Education / AICTE & HIT",
+        "year": "2025",
+        "description": "Qualified the rigorous college-level selection round of Smart India Hackathon with project AGRILENS, an AI-powered onion quality grading and inspection platform.",
+        "badgeText": "SIH College Qualifier",
+        "verified": true
+      },
+      {
+        "id": "sih-mandi-marg",
+        "title": "Smart India Hackathon (SIH) — College Round Qualifier",
+        "category": "Hackathon",
+        "organization": "Ministry of Education / AICTE & HIT",
+        "year": "2025",
+        "description": "Qualified the college-level selection round of Smart India Hackathon with Kisan Portal (Mandi Marg), architecting a digital procurement hub supporting 23 Indian languages.",
+        "badgeText": "SIH College Qualifier",
+        "verified": true
+      },
+      {
+        "id": "iit-bbs-final",
+        "title": "IIT Bhubaneswar Final Round Development — CampusOS AI",
+        "category": "Competition",
+        "organization": "Chitkara & IIT Bhubaneswar Tournament Challenge",
+        "year": "2025",
+        "description": "Engineered the production timetable generation platform for the tournament challenge, reaching zero hard constraint violations with optimal soft penalty benchmarks.",
+        "badgeText": "Final Round Finalist",
+        "verified": true,
+        "link": "https://routinetable.vercel.app"
+      },
+      {
+        "id": "gcp-labs",
+        "title": "Google Cloud Computing & Engineering Badges",
+        "category": "Certification",
+        "organization": "Google Cloud Skills Boost",
+        "year": "2025",
+        "description": "Completed hands-on labs and skill tracks in cloud fundamentals, compute infrastructure, and modern deployment architectures.",
+        "badgeText": "Verified Skill Badge",
+        "verified": true
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-1",
+        "institution": "Haldia Institute of Technology",
+        "degree": "B.Tech in Computer Science & Engineering",
+        "duration": "2025 – 2029",
+        "location": "Haldia, West Bengal, India",
+        "status": "Currently Pursuing (Second Year)",
+        "details": [
+          "Rigorous undergraduate curriculum in Computer Science & Engineering.",
+          "Core coursework: Data Structures, Algorithms, Object-Oriented Programming, DBMS, Computer Networks, Operating Systems.",
+          "Active participant in collegiate hackathons, developer events, and CSI student chapter projects."
+        ]
+      },
+      {
+        "id": "edu-2",
+        "institution": "Holy Mission High School",
+        "degree": "Senior Secondary (10+2) & Secondary Education",
+        "duration": "Completed",
+        "location": "Bihar, India",
+        "status": "Graduated",
+        "details": [
+          "Completed Senior Secondary education with focus on Physics, Chemistry, and Mathematics (PCM).",
+          "Built early analytical foundation, algorithmic interest, and academic discipline."
+        ]
+      }
+    ],
+    "journey": [
+      {
+        "stage": 1,
+        "title": "Core Programming Foundations",
+        "subtitle": "C, Python & Algorithmic Thinking",
+        "period": "Phase 1",
+        "description": "Mastered syntax and memory concepts through C and Python. Solved algorithmic problems focusing on arrays, pointers, recursion, and core computer science logic.",
+        "keyLearnings": [
+          "Memory Management in C",
+          "Control Structures",
+          "Algorithmic Complexity",
+          "Object-Oriented Concepts"
+        ],
+        "icon": "Terminal"
+      },
+      {
+        "stage": 2,
+        "title": "Web Fundamentals & Client-Side Craft",
+        "subtitle": "Modern HTML5, CSS3 & JavaScript",
+        "period": "Phase 2",
+        "description": "Transitioned from console programs to visual applications. Built responsive layouts, mastered the DOM, CSS Grid, Flexbox, and modern asynchronous JavaScript.",
+        "keyLearnings": [
+          "Responsive UI Design",
+          "Async / Await & Promises",
+          "DOM Manipulation",
+          "Modern ES6+"
+        ],
+        "icon": "Layout"
+      },
+      {
+        "stage": 3,
+        "title": "Component Architecture & Frameworks",
+        "subtitle": "React.js, Next.js & TypeScript",
+        "period": "Phase 3",
+        "description": "Embraced React's declarative paradigm and Next.js App Router. Enforced type safety across large codebases with TypeScript and styled with Tailwind CSS.",
+        "keyLearnings": [
+          "Server & Client Components",
+          "State Management & Hooks",
+          "TypeScript Interfaces & Generics",
+          "Component Reusability"
+        ],
+        "icon": "Code2"
+      },
+      {
+        "stage": 4,
+        "title": "Backend Architectures & Database Systems",
+        "subtitle": "Flask, Next.js APIs, MongoDB & SQLite",
+        "period": "Phase 4",
+        "description": "Engineered RESTful APIs, connected persistent data stores with MongoDB Atlas / Mongoose and SQLite / SQLAlchemy, and implemented secure validation.",
+        "keyLearnings": [
+          "REST API Conventions",
+          "Schema Design & Indexing",
+          "Document vs Relational Databases",
+          "Authentication & Middleware"
+        ],
+        "icon": "Database"
+      },
+      {
+        "stage": 5,
+        "title": "Hackathons & Real-World Engineering",
+        "subtitle": "Smart India Hackathon & IIT Bhubaneswar",
+        "period": "Phase 5",
+        "description": "Tested engineering capabilities in intense competitions. Built Kisan Portal (Mandi Marg) supporting 23 locales and AGRILENS for agricultural grading.",
+        "keyLearnings": [
+          "Rapid Prototyping",
+          "Cross-Functional Collaboration",
+          "Constraint-Based Problem Solving",
+          "SIH Qualification"
+        ],
+        "icon": "Trophy"
+      },
+      {
+        "stage": 6,
+        "title": "Constraint Optimization & Advanced Algorithms",
+        "subtitle": "CampusOS AI & Google OR-Tools CP-SAT",
+        "period": "Phase 6",
+        "description": "Tackled NP-hard timetabling constraints using Google OR-Tools CP-SAT solver, achieving zero hard violations and dynamic conflict resolution.",
+        "keyLearnings": [
+          "Constraint Programming",
+          "CP-SAT Solvers",
+          "Mathematical Formulation",
+          "Conflict Resolution Engines"
+        ],
+        "icon": "Cpu"
+      },
+      {
+        "stage": 7,
+        "title": "Production Deployment & Cloud Mindset",
+        "subtitle": "Vercel, Render, Docker & Git CI/CD",
+        "period": "Phase 7 (Current)",
+        "description": "Focusing on production readiness, Lighthouse performance optimization, clean documentation, and automated deployments for enterprise-grade software.",
+        "keyLearnings": [
+          "Vercel Edge Optimization",
+          "Docker Containerization",
+          "Automated Workflows",
+          "SDE Intern Readiness"
+        ],
+        "icon": "Rocket"
+      }
+    ],
+    "appearance": {
+      "theme": "dark",
+      "accentPrimary": "#3b82f6",
+      "accentSecondary": "#8b5cf6",
+      "accentCyan": "#06b6d4",
+      "fontFamily": "Geist",
+      "borderRadius": "lg",
+      "backgroundStyle": "gradient-mesh",
+      "enableGlowEffects": true,
+      "sectionVisibility": {
+        "hero": true,
+        "about": true,
+        "skills": true,
+        "projects": true,
+        "experience": true,
+        "achievements": true,
+        "education": true,
+        "journey": true,
+        "github": true,
+        "contact": true
+      }
+    },
+    "seo": {
+      "metaTitle": "Anirudh Rishi — Full-Stack Web Developer & SDE Intern Candidate",
+      "metaDescription": "Official developer portfolio of Anirudh Rishi, a Computer Science undergraduate at Haldia Institute of Technology. Experienced in React, Next.js, TypeScript, Python, MongoDB, and Google OR-Tools constraint optimization.",
+      "keywords": [
+        "Anirudh Rishi",
+        "Full-Stack Developer",
+        "Software Development Engineer Intern",
+        "Haldia Institute of Technology",
+        "Next.js Developer",
+        "TypeScript",
+        "React",
+        "Python",
+        "MongoDB",
+        "CampusOS AI",
+        "Smart India Hackathon"
+      ],
+      "canonicalUrl": "https://anirudhrishi.dev",
+      "ogImage": "https://avatars.githubusercontent.com/u/237312500?v=4",
+      "twitterHandle": "@AnirudhRishi"
+    },
+    "resume": {
+      "fileName": "Anirudh_Rishi_Resume.pdf",
+      "fileUrl": "/resume.pdf",
+      "fileSize": "148 KB",
+      "lastUpdated": "2026-11-23"
+    },
+    "meta": {
+      "lastPublishedAt": "2026-11-23T17:05:22.954Z",
+      "lastSavedAt": "2026-11-23T17:05:22.954Z",
+      "version": 1,
+      "isPublic": true
+    }
+  },
+  "published": {
+    "profile": {
+      "name": "Anirudh Rishi",
+      "role": "Full-Stack Web Developer & SDE Intern Candidate",
+      "title": "Computer Science Undergraduate | Full-Stack Developer",
+      "location": "Haldia, West Bengal, India",
+      "phone": "7856060773",
+      "email": "jhaanirudh982@gmail.com",
+      "linkedin": "https://linkedin.com/in/anirudh-rishi",
+      "github": "https://github.com/AnirudhJha982",
+      "bio": "Computer Science student at Haldia Institute of Technology focused on architecting scalable full-stack web applications, constraint-based optimization systems, and practical digital solutions.",
+      "fullBio": "I'm a Computer Science undergraduate at Haldia Institute of Technology with practical experience developing responsive web applications, API-driven platforms and software solutions.\n\nMy development experience includes React, Next.js, TypeScript, Python and MongoDB. I enjoy solving practical engineering problems, exploring system design and transforming ideas into functional products.\n\nI've collaborated on hackathon projects, contributed to technical initiatives and worked on projects involving intelligent scheduling, agricultural technology and web application development.",
+      "careerObjective": "Seeking Software Development Intern / Web Development Intern opportunities where I can apply my full-stack engineering skills, algorithmic problem-solving, and team collaboration experience to build high-impact production software."
+    },
+    "hero": {
+      "headlineLine1": "Building Digital Experiences.",
+      "headlineLine2": "Solving Real-World Problems.",
+      "subheadline": "I'm Anirudh Rishi, a Computer Science undergraduate and developer passionate about building scalable web applications, intelligent software solutions and meaningful digital products.",
+      "availabilityBadge": "Open for SDE / Web Dev Internships",
+      "showAvailability": true,
+      "ctaResumeText": "Download Resume",
+      "ctaContactText": "Contact Me",
+      "showTerminalVisual": true,
+      "backgroundStyle": "glow-mesh"
+    },
+    "about": {
+      "narrative": [
+        "I'm a Computer Science undergraduate at Haldia Institute of Technology with practical experience developing responsive web applications, API-driven platforms and software solutions.",
+        "My development experience includes React, Next.js, TypeScript, Python and MongoDB. I enjoy solving practical engineering problems, exploring system design and transforming ideas into functional products.",
+        "I've collaborated on hackathon projects, contributed to technical initiatives and worked on projects involving intelligent scheduling, agricultural technology and web application development."
+      ],
+      "highlights": [
+        {
+          "id": "full-stack",
+          "title": "Full-Stack Development",
+          "description": "Building end-to-end applications with modern frontend frameworks (Next.js, React, TypeScript) and robust backends (Python, Flask, Next.js APIs, MongoDB, SQLite).",
+          "icon": "Code2",
+          "badge": "Core Engineering"
+        },
+        {
+          "id": "problem-solving",
+          "title": "Problem Solving",
+          "description": "Tackling complex algorithmic challenges, constraint satisfaction problems with Google OR-Tools CP-SAT, and structured data structures in C and Python.",
+          "icon": "Cpu",
+          "badge": "Algorithms & Optimization"
+        },
+        {
+          "id": "collaboration",
+          "title": "Hackathon & Team Collaboration",
+          "description": "Thriving in high-intensity hackathons (Smart India Hackathon, IIT Bhubaneswar Finals), delivering production-grade architectures within tight deadlines alongside multidisciplinary teams.",
+          "icon": "Users2",
+          "badge": "Proven Team Player"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "id": "cat-1",
+        "title": "Programming Languages",
+        "description": "Foundational and modern languages for systems and web",
+        "skills": [
+          {
+            "name": "C",
+            "icon": "c",
+            "visible": true
+          },
+          {
+            "name": "Python",
+            "icon": "python",
+            "visible": true
+          },
+          {
+            "name": "JavaScript",
+            "icon": "javascript",
+            "visible": true
+          },
+          {
+            "name": "TypeScript",
+            "icon": "typescript",
+            "visible": true
+          }
+        ],
+        "order": 1
+      },
+      {
+        "id": "cat-2",
+        "title": "Frontend Development",
+        "description": "Component-driven, responsive and accessible user interfaces",
+        "skills": [
+          {
+            "name": "React.js",
+            "icon": "react",
+            "visible": true
+          },
+          {
+            "name": "Next.js",
+            "icon": "nextjs",
+            "visible": true
+          },
+          {
+            "name": "HTML5",
+            "icon": "html5",
+            "visible": true
+          },
+          {
+            "name": "CSS3",
+            "icon": "css3",
+            "visible": true
+          },
+          {
+            "name": "Vite",
+            "icon": "vite",
+            "visible": true
+          }
+        ],
+        "order": 2
+      },
+      {
+        "id": "cat-3",
+        "title": "Backend Development",
+        "description": "API design, business logic and service architectures",
+        "skills": [
+          {
+            "name": "Flask",
+            "icon": "flask",
+            "visible": true
+          },
+          {
+            "name": "Next.js API Routes",
+            "icon": "nextjs",
+            "visible": true
+          },
+          {
+            "name": "REST API Integration",
+            "icon": "api",
+            "visible": true
+          }
+        ],
+        "order": 3
+      },
+      {
+        "id": "cat-4",
+        "title": "Databases & ORMs",
+        "description": "Document and relational data modeling and querying",
+        "skills": [
+          {
+            "name": "MongoDB",
+            "icon": "mongodb",
+            "visible": true
+          },
+          {
+            "name": "MongoDB Atlas",
+            "icon": "mongodb",
+            "visible": true
+          },
+          {
+            "name": "Mongoose",
+            "icon": "mongoose",
+            "visible": true
+          },
+          {
+            "name": "SQLAlchemy",
+            "icon": "python",
+            "visible": true
+          },
+          {
+            "name": "SQLite",
+            "icon": "sqlite",
+            "visible": true
+          }
+        ],
+        "order": 4
+      },
+      {
+        "id": "cat-5",
+        "title": "Tools & Technologies",
+        "description": "Developer tooling, solvers, deployment and mobile wrappers",
+        "skills": [
+          {
+            "name": "Git",
+            "icon": "git",
+            "visible": true
+          },
+          {
+            "name": "GitHub",
+            "icon": "github",
+            "visible": true
+          },
+          {
+            "name": "Vercel",
+            "icon": "vercel",
+            "visible": true
+          },
+          {
+            "name": "Capacitor",
+            "icon": "capacitor",
+            "visible": true
+          },
+          {
+            "name": "Google OR-Tools (CP-SAT)",
+            "icon": "google",
+            "visible": true
+          }
+        ],
+        "order": 5
+      },
+      {
+        "id": "cat-6",
+        "title": "Core Computer Science",
+        "description": "Engineering fundamentals for long-term technical excellence",
+        "skills": [
+          {
+            "name": "Data Structures",
+            "icon": "binary",
+            "visible": true
+          },
+          {
+            "name": "Object-Oriented Programming",
+            "icon": "boxes",
+            "visible": true
+          },
+          {
+            "name": "DBMS",
+            "icon": "database",
+            "visible": true
+          },
+          {
+            "name": "Problem Solving",
+            "icon": "puzzle",
+            "visible": true
+          }
+        ],
+        "order": 6
+      }
+    ],
+    "projects": [
+      {
+        "id": "campusos-ai",
+        "title": "CampusOS AI",
+        "subtitle": "Intelligent Campus Scheduling & Dynamic Venue Allocation Platform",
+        "category": "Optimization & AI",
+        "description": "An intelligent campus management and academic timetabling engine engineered for high-constraint institutional scheduling with zero hard violations.",
+        "detailedDescription": "CampusOS AI (developed as VetoGrid for the Chitkara & IIT Bhubaneswar Tournament Challenge) is an automated academic timetabling and venue allocation platform. It models complex multi-dimensional constraints—including professor availability, room capacities, course dependencies, lab requirements, and student cohort overlaps—using Google OR-Tools CP-SAT constraint programming solver to output mathematically optimal, clash-free schedules in seconds.",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Python",
+          "SQLAlchemy",
+          "SQLite",
+          "Google OR-Tools (CP-SAT)",
+          "Docker",
+          "Tailwind CSS"
+        ],
+        "problemSolved": "Manual academic scheduling in universities requires hundreds of human hours, frequently introduces room clashes, violates faculty constraints, and fails under sudden disruptions. CampusOS AI automates this NP-hard problem through constraint programming, cutting generation time from weeks to seconds while guaranteeing zero hard violations.",
+        "keyFeatures": [
+          "Automated Timetable Generation with Google OR-Tools CP-SAT solver",
+          "Constraint-based multi-tier optimization (hard & soft penalty minimization)",
+          "Dynamic faculty availability and classroom capacity allocation",
+          "Conflict-free examination and practical lab scheduling",
+          "Real-time venue booking and emergency relocation management",
+          "Interactive administrative dashboard with heatmaps and filterable grids",
+          "Multi-role access for Administrators, Faculty, Students, and Venue Managers",
+          "Disruption management engine to handle teacher absences with minimal schedule ripple"
+        ],
+        "individualContribution": [
+          "Designed and implemented the interactive Next.js timetable visualization grid with drag-and-drop clash indicators.",
+          "Integrated Python CP-SAT backend solver endpoints with Next.js frontend via typed REST API calls.",
+          "Engineered responsive administrative dashboards with role-based view modes (Admin, Faculty, Student, Venue).",
+          "Co-developed soft penalty evaluation metrics achieving optimal benchmark score (339 soft penalty, 0 hard violations) at IIT Bhubaneswar tournament."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Scheduling with hundreds of overlapping faculty and classroom constraints is an NP-hard combinatorial problem that quickly leads to state space explosion.",
+            "decision": "Formulated the problem mathematically using Google OR-Tools CP-SAT (Constraint Programming - Satisfiability) with Boolean indicators for time-room-slot assignments instead of naive backtracking.",
+            "impact": "Reduced solve time to under 15 seconds for an entire department while ensuring mathematical guarantee of zero hard clashes."
+          },
+          {
+            "challenge": "Displaying a multi-year, multi-section schedule in the browser caused DOM bloat and scroll stuttering on lower-end devices.",
+            "decision": "Implemented virtualized weekly grid matrices with client-side memoization and filtering by department, faculty, and room.",
+            "impact": "Smooth 60fps rendering even with hundreds of concurrent slots and immediate responsive view switching."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/IITBBS-Final",
+        "liveUrl": "https://routinetable.vercel.app",
+        "featured": true,
+        "achievementBadge": "Final Round at IIT Bhubaneswar",
+        "stats": [
+          {
+            "label": "Hard Violations",
+            "value": "0 (Guaranteed)"
+          },
+          {
+            "label": "Soft Penalty",
+            "value": "339 (Optimal)"
+          },
+          {
+            "label": "Generation Time",
+            "value": "< 15s"
+          },
+          {
+            "label": "Tournament Roles",
+            "value": "4 Authenticated"
+          }
+        ],
+        "metricsSummary": "Validated at IIT Bhubaneswar with 0 Hard Violations and 339 Soft Penalty",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "OR-Tools",
+          "Python",
+          "Algorithms",
+          "AI Engine"
+        ],
+        "previewGradient": "from-blue-600/30 via-indigo-600/20 to-purple-800/30",
+        "slug": "campusos-ai",
+        "status": "published",
+        "order": 1
+      },
+      {
+        "id": "mandi-marg",
+        "title": "Kisan Portal — Mandi Marg",
+        "subtitle": "Smart Digital Procurement & Farmer Logistics Platform",
+        "category": "Full-Stack",
+        "description": "A digital agricultural procurement platform connecting farmers with procurement centers, enabling slot booking, live token queue tracking, and 23-language accessibility.",
+        "detailedDescription": "Mandi Marg is designed to bridge the gap between agricultural producers and government / cooperative procurement centres. It streamlines agricultural supply chain logistics by replacing chaotic physical queues with deterministic slot booking, digital tokens, live queue tracking, payment transparency, and an IVR-compatible structure for non-smartphone users.",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "MongoDB Atlas",
+          "Mongoose",
+          "Tailwind CSS",
+          "Lucide React"
+        ],
+        "problemSolved": "Indian farmers face long transit delays, exploitation by intermediaries, lack of price transparency, language barriers, and unpredictable waiting days at mandis. Mandi Marg provides scheduled time-slot procurement, transparent pricing, and complete vernacular language accessibility.",
+        "keyFeatures": [
+          "Comprehensive Farmer Procurement Workflows (Registration, Crop Selection, Centre Search)",
+          "Native Multilingual Interface supporting 23 locales (English and 22 official Indian languages)",
+          "Digital Token Generation with QR codes and SMS fallback",
+          "Real-time Mandi Queue Tracking and slot availability monitor",
+          "Direct Procurement and Payment Status tracking dashboard",
+          "Farmer Grievance Redressal and feedback mechanism",
+          "IVR system compatibility architecture for feature-phone accessibility",
+          "Centre management dashboard for Mandi operators to verify arriving consignments"
+        ],
+        "individualContribution": [
+          "Spearheaded the 23-language localization architecture, implementing dynamic dictionary loaders for all 22 official Indian languages.",
+          "Engineered responsive farmer onboarding flows and crop booking step-by-step form wizards.",
+          "Designed the MongoDB database schemas for farmers, procurement centres, time slots, and tokens.",
+          "Helped present and qualify the solution through the college-level Smart India Hackathon round."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Supporting 23 Indian languages without degrading client-side bundle size and performance.",
+            "decision": "Implemented modular locale chunking and dynamic JSON message loading so that only the selected language's translations are loaded on demand.",
+            "impact": "Zero bundle penalty for unused languages and instant language switching without page reloads."
+          },
+          {
+            "challenge": "Handling concurrent token bookings for the same time slot at high-volume procurement centres.",
+            "decision": "Employed atomic MongoDB findOneAndUpdate operations with capacity counter checks to prevent overbooking.",
+            "impact": "Guaranteed strict slot capacity compliance with zero double-booked tokens during peak harvest simulations."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/Mandi-Marg",
+        "liveUrl": "https://mandi-marg.vercel.app",
+        "featured": true,
+        "achievementBadge": "SIH College Round Qualifier",
+        "stats": [
+          {
+            "label": "Supported Locales",
+            "value": "23 Languages"
+          },
+          {
+            "label": "Booking Workflow",
+            "value": "3 Steps"
+          },
+          {
+            "label": "Database",
+            "value": "MongoDB Atlas"
+          },
+          {
+            "label": "Accessibility",
+            "value": "Web + IVR Concept"
+          }
+        ],
+        "metricsSummary": "Qualified Smart India Hackathon College Level with 23 Locales Supported",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "MongoDB",
+          "i18n",
+          "SIH Qualifier",
+          "Social Impact"
+        ],
+        "previewGradient": "from-emerald-600/30 via-teal-600/20 to-cyan-800/30",
+        "slug": "mandi-marg",
+        "status": "published",
+        "order": 2
+      },
+      {
+        "id": "agrilens",
+        "title": "AGRILENS",
+        "subtitle": "AI-Powered Onion Quality Assessment & Grading System",
+        "category": "Full-Stack",
+        "description": "An agricultural technology solution focused on digitizing onion quality inspection, automated defect detection, and standardized grading workflows.",
+        "detailedDescription": "AGRILENS revolutionizes agricultural post-harvest quality assessment by digitizing onion grading workflows. Built with Next.js 16, React 19, TypeScript, and MongoDB, it provides a centralized platform for procurement inspection stations, quality graders, and centre managers to conduct standardised inspections, record defect ratios, and generate auditable batch grading certificates.",
+        "technologies": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "MongoDB",
+          "Mongoose",
+          "Tailwind CSS v4",
+          "Lucide React",
+          "Grading Engine Test Harness"
+        ],
+        "problemSolved": "Manual onion quality grading is subjective, slow, prone to human error, and causes financial disputes between farmers and buyers. AGRILENS replaces manual subjectivity with standardized grading algorithms, automated defect tracking, and instant digital inspection reports.",
+        "keyFeatures": [
+          "Centralized Quality Inspection Dashboard with real-time station metrics",
+          "Standardized New Inspection Workflow with batch size, moisture, and defect inputs",
+          "Automated Quality Grade Calculation (Grade A, B, C, Reject) based on defined tolerance thresholds",
+          "Comprehensive Historical Inspection Logs and searchable batch archives",
+          "Printable Inspection Reports and grading certificates for mandi transactions",
+          "Procurement Centre Management and inspector accountability audit trail",
+          "User role management for Inspectors, Quality Supervisors, and Centre Admins",
+          "Dedicated test suite (`tests/grading-engine.test.ts`) validating grading logic against edge cases"
+        ],
+        "individualContribution": [
+          "Built the full-stack inspection workflow and real-time dashboard using Next.js 16 App Router and Tailwind CSS.",
+          "Developed the grading evaluation logic and wrote automated unit tests in TypeScript to verify classification accuracy.",
+          "Architected the MongoDB Mongoose schemas for inspection batches, quality scores, and centre registries.",
+          "Contributed to pitch preparation and technical demonstration, qualifying through the SIH college round."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Ensuring consistent grading outputs across differing batch sample sizes and conflicting defect attributes.",
+            "decision": "Formulated a deterministic, weighted scoring algorithm with threshold gates for critical defects (e.g., rot, sprouting) and covered it with comprehensive automated test suites.",
+            "impact": "Achieved 100% test coverage for grading calculations with reproducible classifications across all trials."
+          },
+          {
+            "challenge": "Managing image uploads and inspection logs in remote rural procurement hubs with intermittent connectivity.",
+            "decision": "Implemented optimistic UI updates and robust error boundaries so inspection data could be completed without losing state.",
+            "impact": "Resilient inspector experience with fast response times and zero recorded session data loss."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/Techatron",
+        "liveUrl": "https://techatron-ruddy.vercel.app/",
+        "featured": true,
+        "achievementBadge": "SIH College Round Qualifier",
+        "stats": [
+          {
+            "label": "Grading Tiers",
+            "value": "4 Classifications"
+          },
+          {
+            "label": "Framework",
+            "value": "Next.js 16 / React 19"
+          },
+          {
+            "label": "Test Harness",
+            "value": "Automated Suite"
+          },
+          {
+            "label": "Impact",
+            "value": "Mandi Quality Standard"
+          }
+        ],
+        "metricsSummary": "Standardized Agri Quality Grading with Automated Test Suite",
+        "tags": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "MongoDB",
+          "Quality Inspection",
+          "SIH Qualifier"
+        ],
+        "previewGradient": "from-amber-600/30 via-orange-600/20 to-red-800/30",
+        "slug": "agrilens",
+        "status": "published",
+        "order": 3
+      },
+      {
+        "id": "sudoku-master",
+        "title": "Sudoku Master",
+        "subtitle": "Progressive Cross-Platform Sudoku Engine & 200-Level Campaign",
+        "category": "Mobile & Web",
+        "description": "A progressive Sudoku application featuring intelligent puzzle verification, unique solution solvers, deterministic daily challenges, and Android packaging via Capacitor.",
+        "detailedDescription": "Sudoku Master is a mobile-first, high-performance logic puzzle application crafted with React, TypeScript, Vite, and Capacitor. Designed to demonstrate strong foundational data structure skills and cross-platform architecture, it includes a recursive backtracking puzzle generator that guarantees solution uniqueness, 5 distinct difficulty levels, a 200-level progressive campaign, and full offline PWA capabilities.",
+        "technologies": [
+          "React.js",
+          "TypeScript",
+          "Vite",
+          "Progressive Web App (PWA)",
+          "Capacitor",
+          "HTML5 Canvas / CSS3",
+          "Local Persistence"
+        ],
+        "problemSolved": "Many casual puzzle games suffer from ambiguous multi-solution puzzles, intrusive ads, heavy battery drain, and lack of offline reliability. Sudoku Master provides a lightweight, mathematically verified, pure offline experience packaged for both web and Android.",
+        "keyFeatures": [
+          "Five Balanced Difficulty Levels: Beginner, Easy, Medium, Hard, Expert",
+          "Recursive Backtracking Algorithm with Puzzle Uniqueness Verification",
+          "Deterministic Daily Challenge generated from calendar date seed",
+          "200-Level Progressive Campaign with ascending complexity and star ratings",
+          "Smart Hint Engine highlighting logically deducible candidate cells without revealing entire answers",
+          "Progressive Web App (PWA) with service workers for 100% offline gameplay",
+          "Capacitor Mobile Packaging ready for native Android APK distribution",
+          "Full Game State Persistence with undo/redo stack, pencil notes, and timer"
+        ],
+        "individualContribution": [
+          "Engineered the core Sudoku solver and generator algorithms in TypeScript using recursive backtracking with bitmasks.",
+          "Configured Capacitor bridge to build and package native Android APKs from the single web codebase.",
+          "Designed the responsive tactile numeric keypad and cell highlighting system for desktop keyboard and mobile touch.",
+          "Implemented PWA service worker caching and offline IndexedDB game state synchronization."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Generating valid Sudoku boards with exactly one unique solution in real-time without freezing the UI thread.",
+            "decision": "Implemented an optimized backtracking solver that counts solutions up to 2, terminating early if multiple solutions exist, combined with web worker background generation.",
+            "impact": "Guaranteed single-solution boards generated in under 120ms with silky smooth 60fps UI responsiveness."
+          },
+          {
+            "challenge": "Providing a seamless native feel across both mobile screens and desktop browsers.",
+            "decision": "Used Capacitor plugins for native haptics on mobile, coupled with full keyboard arrow and number hotkeys for desktop power users.",
+            "impact": "Unified cross-platform UX with zero separate codebases for Web, PWA, and Android."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982",
+        "liveUrl": "https://anirudhjha982.github.io/Calculator/",
+        "featured": true,
+        "achievementBadge": "PWA + Capacitor Android",
+        "stats": [
+          {
+            "label": "Campaign Levels",
+            "value": "200 Stages"
+          },
+          {
+            "label": "Difficulty Tiers",
+            "value": "5 Levels"
+          },
+          {
+            "label": "Packaging",
+            "value": "PWA + Capacitor"
+          },
+          {
+            "label": "Verification",
+            "value": "Unique Solution Proof"
+          }
+        ],
+        "metricsSummary": "Cross-Platform Logic Engine with 200 Campaign Levels and PWA Offline Support",
+        "tags": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "Capacitor",
+          "PWA",
+          "Algorithms"
+        ],
+        "previewGradient": "from-violet-600/30 via-purple-600/20 to-fuchsia-800/30",
+        "slug": "sudoku-master",
+        "status": "published",
+        "order": 4
+      },
+      {
+        "id": "railway-information-system",
+        "title": "Railway Information System",
+        "subtitle": "Real-Time Train Assistant & Ticket Documentation Engine",
+        "category": "Systems & API",
+        "description": "A railway information web application that retrieves live train status, PNR verification, fare inquiries, and generates printable PDF ticket documentation.",
+        "detailedDescription": "Railway Information System is a full-featured travel assistant built with Python, Flask, and RESTful API integrations (IRCTC RapidAPI). It empowers passengers to inspect live PNR statuses, check train schedules between stations, review coach seating availability, compare class fares, and export clean formatted PDF documentation of their journey details.",
+        "technologies": [
+          "Python",
+          "Flask",
+          "REST APIs (IRCTC RapidAPI)",
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "PDF Generation Engine",
+          "Render Cloud"
+        ],
+        "problemSolved": "Government railway portals often suffer from server timeouts, cluttered interfaces, and difficult ticket export options. This assistant offers a streamlined, fast-loading, mobile-friendly interface focused strictly on essential passenger inquiries and instant PDF ticket generation.",
+        "keyFeatures": [
+          "Real-Time PNR Status Verification with passenger seat allocation breakdown",
+          "Live Train Schedule & Route Inspection with station arrival/departure timestamps",
+          "Train Search Between Stations with multi-class fare comparison",
+          "Live Seat Availability and waiting list status tracking",
+          "Automated PDF Ticket Information Generator for offline travel proof and printing",
+          "Responsive, clean UI styled for quick queries on mobile devices",
+          "Server-side error handling for third-party API rate limits and network latency"
+        ],
+        "individualContribution": [
+          "Developed the backend Flask routing, API caching layer, and data sanitization pipelines.",
+          "Integrated rapid transit endpoints through IRCTC RapidAPI, mapping raw JSON responses into clean client views.",
+          "Built client-side print and PDF formatting templates with responsive CSS.",
+          "Configured automated deployment and environment configuration on Render cloud."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Third-party railway API response schemas were deeply nested, inconsistent, and occasionally timed out.",
+            "decision": "Built a defensive parsing layer in Python with structured fallback models and server-side in-memory caching for frequent route inquiries.",
+            "impact": "Eliminated client-side crashes and reduced outbound API consumption by 40% on repeated queries."
+          },
+          {
+            "challenge": "Generating clean printable tickets across different browser print dialogs.",
+            "decision": "Designed dedicated CSS `@media print` stylesheets and a server-side PDF generation utility.",
+            "impact": "Crisp, standard one-page printable boarding summaries matching official formatting guidelines."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/Railway-Information-System",
+        "liveUrl": "https://railway-information-system-g5xl.onrender.com",
+        "featured": true,
+        "achievementBadge": "Live Production on Render",
+        "stats": [
+          {
+            "label": "Backend",
+            "value": "Python Flask"
+          },
+          {
+            "label": "API Provider",
+            "value": "IRCTC RapidAPI"
+          },
+          {
+            "label": "Export",
+            "value": "PDF & Print Engine"
+          },
+          {
+            "label": "Hosting",
+            "value": "Render Cloud"
+          }
+        ],
+        "metricsSummary": "Real-Time PNR, Schedule & Ticket Export Engine with Python Flask",
+        "tags": [
+          "Python",
+          "Flask",
+          "REST APIs",
+          "PDF Generation",
+          "Render",
+          "Web App"
+        ],
+        "previewGradient": "from-cyan-600/30 via-blue-600/20 to-sky-800/30",
+        "slug": "railway-information-system",
+        "status": "published",
+        "order": 5
+      },
+      {
+        "id": "ipl-ai-akinator",
+        "title": "IPL AI Akinator",
+        "subtitle": "AI-Powered Cricket Guessing Engine with Dynamic Decision Trees",
+        "category": "Optimization & AI",
+        "description": "An intelligent interactive guessing game that deduces IPL cricketers through adaptive dynamic questions, dataset filtering, and Gemini AI integration.",
+        "detailedDescription": "IPL AI Akinator combines structured statistical sports datasets with Google's Gemini API to create an interactive 20-questions guessing game. The system dynamically evaluates player attributes (batting style, bowling hand, franchise history, national team, career milestones) to formulate optimal discriminating questions that narrow down candidates in the minimum number of turns.",
+        "technologies": [
+          "React.js",
+          "TypeScript",
+          "Gemini API",
+          "Tailwind CSS",
+          "Vite",
+          "Decision Tree Algorithms"
+        ],
+        "problemSolved": "Traditional quiz games use static, hardcoded question paths that quickly feel repetitive. IPL AI Akinator uses dynamic decision evaluation and LLM prompting to create an unpredictable, intelligent conversational experience with deep cricket domain knowledge.",
+        "keyFeatures": [
+          "Dynamic Question Generation adapting in real-time to user answers (Yes / No / Don't Know / Probably)",
+          "Curated Dataset spanning modern and historical IPL cricketers with rich statistical tags",
+          "Gemini API integration for witty, engaging conversational personality and persona banter",
+          "Confidence meter dynamically recalculating candidate probabilities after each answer",
+          "Reveal screen with full player stats card and match highlights",
+          "Full mobile-responsive interactive layout with animated transitions"
+        ],
+        "individualContribution": [
+          "Engineered the dynamic filtering algorithm that calculates information entropy across player attributes.",
+          "Integrated Gemini API for natural-language question formulation and dynamic victory/defeat dialogues.",
+          "Designed the responsive UI with cricket-themed dark styling and smooth state transitions."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Minimizing Gemini API latency while keeping questions relevant and non-repetitive.",
+            "decision": "Used local client-side dataset attribute reduction first, only calling the AI model for synthesized persona dialogue and tie-breaker questions.",
+            "impact": "Instant question transitions (<100ms) with zero latency hiccups during gameplay."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/ipl-ai-akinator",
+        "liveUrl": "https://ipl-ai-akinator-5ayt.vercel.app",
+        "featured": false,
+        "stats": [
+          {
+            "label": "AI Integration",
+            "value": "Gemini API"
+          },
+          {
+            "label": "Stack",
+            "value": "React + TypeScript"
+          },
+          {
+            "label": "Algorithm",
+            "value": "Entropy Minimization"
+          }
+        ],
+        "tags": [
+          "React",
+          "TypeScript",
+          "Gemini API",
+          "Vite",
+          "AI Game"
+        ],
+        "previewGradient": "from-yellow-600/30 via-amber-600/20 to-orange-800/30",
+        "slug": "ipl-ai-akinator",
+        "status": "published",
+        "order": 6
+      },
+      {
+        "id": "memora",
+        "title": "MEMORA",
+        "subtitle": "Digital Memory Layer & Contextual Navigation for Physical Spaces",
+        "category": "Full-Stack",
+        "description": "A living digital memory layer combining indoor navigation, contextual AI notes, and community knowledge to make physical spaces searchable and intelligent.",
+        "detailedDescription": "MEMORA is an interactive platform built with Next.js, TypeScript, and Framer Motion that digitizes physical venues (campuses, exhibitions, libraries). It overlays an interactive map with search, contextual notes, real-time updates, and community memory pins.",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Framer Motion",
+          "Tailwind CSS",
+          "Lucide React",
+          "Canvas Confetti"
+        ],
+        "problemSolved": "Large academic and exhibition venues lack granular indoor navigation and contextual institutional memory, making orientation difficult for new visitors.",
+        "keyFeatures": [
+          "Interactive spatial navigation map with point-of-interest markers",
+          "Contextual memory pins with rich media and historical details",
+          "Live announcements and venue status updates",
+          "Searchable indoor directory with shortest path hints"
+        ],
+        "individualContribution": [
+          "Designed the interactive map interface and smooth spatial transition animations using Framer Motion.",
+          "Architected the TypeScript state management for indoor markers and user location simulation."
+        ],
+        "challengesAndDecisions": [
+          {
+            "challenge": "Rendering fluid indoor maps and interactive nodes without heavy external map SDK overhead.",
+            "decision": "Engineered a lightweight custom SVG spatial coordinate system with Framer Motion pan/zoom gestures.",
+            "impact": "Lightweight bundle (<50kB map engine) with crisp vector rendering on all screen sizes."
+          }
+        ],
+        "githubUrl": "https://github.com/AnirudhJha982/MEMORA-Digital-Memory-for-Places",
+        "liveUrl": "https://memora-digital-memory-for-places.vercel.app",
+        "featured": false,
+        "stats": [
+          {
+            "label": "Engine",
+            "value": "Next.js + SVG"
+          },
+          {
+            "label": "Animations",
+            "value": "Framer Motion"
+          },
+          {
+            "label": "Architecture",
+            "value": "Indoor Spatial Mapping"
+          }
+        ],
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "Framer Motion",
+          "Spatial UI"
+        ],
+        "previewGradient": "from-pink-600/30 via-rose-600/20 to-purple-800/30",
+        "slug": "memora",
+        "status": "published",
+        "order": 7
+      }
+    ],
+    "experience": [
+      {
+        "id": "exp-1",
+        "organization": "Computer Society of India — HIT Student Chapter",
+        "role": "Web Developer",
+        "period": "2025 – Present",
+        "type": "Technical Society",
+        "description": "Contributing to web development initiatives, technical events, and portal maintenance for the student chapter community.",
+        "highlights": [
+          "Collaborate with the technical team to build and maintain web interfaces for student events and workshops.",
+          "Promote modern web development standards and open-source practices across the student chapter.",
+          "Assist in technical workshops introducing web technologies and version control to junior peers."
+        ],
+        "skills": [
+          "React.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "Git",
+          "Team Collaboration"
+        ],
+        "current": true
+      },
+      {
+        "id": "exp-2",
+        "organization": "Hackathon Development & Team Collaborations",
+        "role": "Frontend Developer / Core Contributor",
+        "period": "2025 – Present",
+        "type": "Hackathon Team",
+        "description": "Core developer and contributor across high-pressure institutional and national hackathons, shipping full-stack prototypes.",
+        "highlights": [
+          "Engineered the frontend and routine visualization for CampusOS AI / VetoGrid at the IIT Bhubaneswar final round challenge.",
+          "Architected the 23-language multilingual interface for Kisan Portal (Mandi Marg), qualifying at the college SIH stage.",
+          "Implemented automated quality classification dashboards and inspection workflows for AGRILENS at SIH college round."
+        ],
+        "skills": [
+          "Next.js",
+          "TypeScript",
+          "Google OR-Tools",
+          "MongoDB",
+          "Mongoose",
+          "UI/UX Design"
+        ],
+        "current": true
+      },
+      {
+        "id": "exp-3",
+        "organization": "Eklavya Initiative",
+        "role": "Volunteer",
+        "period": "2025",
+        "type": "Volunteer Initiative",
+        "description": "Supported educational empowerment initiatives for underprivileged students from rural communities.",
+        "highlights": [
+          "Conducted foundational computer literacy and STEM awareness sessions for rural schoolchildren.",
+          "Mentored students in foundational math and logical reasoning through interactive activities.",
+          "Contributed to community outreach planning and resource distribution drives."
+        ],
+        "skills": [
+          "Community Mentorship",
+          "Communication",
+          "Leadership",
+          "Social Impact"
+        ],
+        "current": false
+      }
+    ],
+    "achievements": [
+      {
+        "id": "sih-agrilens",
+        "title": "Smart India Hackathon (SIH) — College Round Qualifier",
+        "category": "Hackathon",
+        "organization": "Ministry of Education / AICTE & HIT",
+        "year": "2025",
+        "description": "Qualified the rigorous college-level selection round of Smart India Hackathon with project AGRILENS, an AI-powered onion quality grading and inspection platform.",
+        "badgeText": "SIH College Qualifier",
+        "verified": true
+      },
+      {
+        "id": "sih-mandi-marg",
+        "title": "Smart India Hackathon (SIH) — College Round Qualifier",
+        "category": "Hackathon",
+        "organization": "Ministry of Education / AICTE & HIT",
+        "year": "2025",
+        "description": "Qualified the college-level selection round of Smart India Hackathon with Kisan Portal (Mandi Marg), architecting a digital procurement hub supporting 23 Indian languages.",
+        "badgeText": "SIH College Qualifier",
+        "verified": true
+      },
+      {
+        "id": "iit-bbs-final",
+        "title": "IIT Bhubaneswar Final Round Development — CampusOS AI",
+        "category": "Competition",
+        "organization": "Chitkara & IIT Bhubaneswar Tournament Challenge",
+        "year": "2025",
+        "description": "Engineered the production timetable generation platform for the tournament challenge, reaching zero hard constraint violations with optimal soft penalty benchmarks.",
+        "badgeText": "Final Round Finalist",
+        "verified": true,
+        "link": "https://routinetable.vercel.app"
+      },
+      {
+        "id": "gcp-labs",
+        "title": "Google Cloud Computing & Engineering Badges",
+        "category": "Certification",
+        "organization": "Google Cloud Skills Boost",
+        "year": "2025",
+        "description": "Completed hands-on labs and skill tracks in cloud fundamentals, compute infrastructure, and modern deployment architectures.",
+        "badgeText": "Verified Skill Badge",
+        "verified": true
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-1",
+        "institution": "Haldia Institute of Technology",
+        "degree": "B.Tech in Computer Science & Engineering",
+        "duration": "2025 – 2029",
+        "location": "Haldia, West Bengal, India",
+        "status": "Currently Pursuing (Second Year)",
+        "details": [
+          "Rigorous undergraduate curriculum in Computer Science & Engineering.",
+          "Core coursework: Data Structures, Algorithms, Object-Oriented Programming, DBMS, Computer Networks, Operating Systems.",
+          "Active participant in collegiate hackathons, developer events, and CSI student chapter projects."
+        ]
+      },
+      {
+        "id": "edu-2",
+        "institution": "Holy Mission High School",
+        "degree": "Senior Secondary (10+2) & Secondary Education",
+        "duration": "Completed",
+        "location": "Bihar, India",
+        "status": "Graduated",
+        "details": [
+          "Completed Senior Secondary education with focus on Physics, Chemistry, and Mathematics (PCM).",
+          "Built early analytical foundation, algorithmic interest, and academic discipline."
+        ]
+      }
+    ],
+    "journey": [
+      {
+        "stage": 1,
+        "title": "Core Programming Foundations",
+        "subtitle": "C, Python & Algorithmic Thinking",
+        "period": "Phase 1",
+        "description": "Mastered syntax and memory concepts through C and Python. Solved algorithmic problems focusing on arrays, pointers, recursion, and core computer science logic.",
+        "keyLearnings": [
+          "Memory Management in C",
+          "Control Structures",
+          "Algorithmic Complexity",
+          "Object-Oriented Concepts"
+        ],
+        "icon": "Terminal"
+      },
+      {
+        "stage": 2,
+        "title": "Web Fundamentals & Client-Side Craft",
+        "subtitle": "Modern HTML5, CSS3 & JavaScript",
+        "period": "Phase 2",
+        "description": "Transitioned from console programs to visual applications. Built responsive layouts, mastered the DOM, CSS Grid, Flexbox, and modern asynchronous JavaScript.",
+        "keyLearnings": [
+          "Responsive UI Design",
+          "Async / Await & Promises",
+          "DOM Manipulation",
+          "Modern ES6+"
+        ],
+        "icon": "Layout"
+      },
+      {
+        "stage": 3,
+        "title": "Component Architecture & Frameworks",
+        "subtitle": "React.js, Next.js & TypeScript",
+        "period": "Phase 3",
+        "description": "Embraced React's declarative paradigm and Next.js App Router. Enforced type safety across large codebases with TypeScript and styled with Tailwind CSS.",
+        "keyLearnings": [
+          "Server & Client Components",
+          "State Management & Hooks",
+          "TypeScript Interfaces & Generics",
+          "Component Reusability"
+        ],
+        "icon": "Code2"
+      },
+      {
+        "stage": 4,
+        "title": "Backend Architectures & Database Systems",
+        "subtitle": "Flask, Next.js APIs, MongoDB & SQLite",
+        "period": "Phase 4",
+        "description": "Engineered RESTful APIs, connected persistent data stores with MongoDB Atlas / Mongoose and SQLite / SQLAlchemy, and implemented secure validation.",
+        "keyLearnings": [
+          "REST API Conventions",
+          "Schema Design & Indexing",
+          "Document vs Relational Databases",
+          "Authentication & Middleware"
+        ],
+        "icon": "Database"
+      },
+      {
+        "stage": 5,
+        "title": "Hackathons & Real-World Engineering",
+        "subtitle": "Smart India Hackathon & IIT Bhubaneswar",
+        "period": "Phase 5",
+        "description": "Tested engineering capabilities in intense competitions. Built Kisan Portal (Mandi Marg) supporting 23 locales and AGRILENS for agricultural grading.",
+        "keyLearnings": [
+          "Rapid Prototyping",
+          "Cross-Functional Collaboration",
+          "Constraint-Based Problem Solving",
+          "SIH Qualification"
+        ],
+        "icon": "Trophy"
+      },
+      {
+        "stage": 6,
+        "title": "Constraint Optimization & Advanced Algorithms",
+        "subtitle": "CampusOS AI & Google OR-Tools CP-SAT",
+        "period": "Phase 6",
+        "description": "Tackled NP-hard timetabling constraints using Google OR-Tools CP-SAT solver, achieving zero hard violations and dynamic conflict resolution.",
+        "keyLearnings": [
+          "Constraint Programming",
+          "CP-SAT Solvers",
+          "Mathematical Formulation",
+          "Conflict Resolution Engines"
+        ],
+        "icon": "Cpu"
+      },
+      {
+        "stage": 7,
+        "title": "Production Deployment & Cloud Mindset",
+        "subtitle": "Vercel, Render, Docker & Git CI/CD",
+        "period": "Phase 7 (Current)",
+        "description": "Focusing on production readiness, Lighthouse performance optimization, clean documentation, and automated deployments for enterprise-grade software.",
+        "keyLearnings": [
+          "Vercel Edge Optimization",
+          "Docker Containerization",
+          "Automated Workflows",
+          "SDE Intern Readiness"
+        ],
+        "icon": "Rocket"
+      }
+    ],
+    "appearance": {
+      "theme": "dark",
+      "accentPrimary": "#3b82f6",
+      "accentSecondary": "#8b5cf6",
+      "accentCyan": "#06b6d4",
+      "fontFamily": "Geist",
+      "borderRadius": "lg",
+      "backgroundStyle": "gradient-mesh",
+      "enableGlowEffects": true,
+      "sectionVisibility": {
+        "hero": true,
+        "about": true,
+        "skills": true,
+        "projects": true,
+        "experience": true,
+        "achievements": true,
+        "education": true,
+        "journey": true,
+        "github": true,
+        "contact": true
+      }
+    },
+    "seo": {
+      "metaTitle": "Anirudh Rishi — Full-Stack Web Developer & SDE Intern Candidate",
+      "metaDescription": "Official developer portfolio of Anirudh Rishi, a Computer Science undergraduate at Haldia Institute of Technology. Experienced in React, Next.js, TypeScript, Python, MongoDB, and Google OR-Tools constraint optimization.",
+      "keywords": [
+        "Anirudh Rishi",
+        "Full-Stack Developer",
+        "Software Development Engineer Intern",
+        "Haldia Institute of Technology",
+        "Next.js Developer",
+        "TypeScript",
+        "React",
+        "Python",
+        "MongoDB",
+        "CampusOS AI",
+        "Smart India Hackathon"
+      ],
+      "canonicalUrl": "https://anirudhrishi.dev",
+      "ogImage": "https://avatars.githubusercontent.com/u/237312500?v=4",
+      "twitterHandle": "@AnirudhRishi"
+    },
+    "resume": {
+      "fileName": "Anirudh_Rishi_Resume.pdf",
+      "fileUrl": "/resume.pdf",
+      "fileSize": "148 KB",
+      "lastUpdated": "2026-11-23"
+    },
+    "meta": {
+      "lastPublishedAt": "2026-11-23T17:05:22.954Z",
+      "lastSavedAt": "2026-11-23T17:05:22.954Z",
+      "version": 1,
+      "isPublic": true
+    }
+  },
+  "messages": [
+    {
+      "id": "msg-1795455539874-11225",
+      "name": "Alex Morgan",
+      "email": "alex.recruiter@google.com",
+      "subject": "Full-Stack Engineer Opportunity",
+      "message": "Hi Anirudh, we are impressed by your CampusOS AI constraint engine and Mandi Marg platforms. We want to discuss an internship role.",
+      "status": "unread",
+      "createdAt": "2026-11-23T17:38:59.874Z"
+    },
+    {
+      "id": "msg-welcome-1",
+      "name": "Recruitment Team",
+      "email": "talent@techcorp.io",
+      "subject": "SDE Intern Assessment & Interview",
+      "message": "Hi Anirudh, we were thoroughly impressed by your work on CampusOS AI and the 23-locale Kisan Portal. We would love to discuss an internship role with our core engineering team.",
+      "status": "unread",
+      "createdAt": "2026-11-23T17:05:22.956Z"
+    }
+  ]
+}

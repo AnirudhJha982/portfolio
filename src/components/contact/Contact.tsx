@@ -13,10 +13,22 @@ import {
   Check,
   ExternalLink,
 } from "lucide-react";
+import { PersonalProfile } from "@/lib/db";
 
-export function Contact() {
+interface ContactProps {
+  profile?: PersonalProfile;
+  showTitle?: boolean;
+}
+
+export function Contact({ profile, showTitle = true }: ContactProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+
+  const email = profile?.email || personalInfo.email;
+  const phone = profile?.phone || personalInfo.phone;
+  const location = profile?.location || personalInfo.location;
+  const linkedin = profile?.linkedin || personalInfo.linkedin;
+  const github = profile?.github || personalInfo.github;
 
   const copyToClipboard = (text: string, type: "email" | "phone") => {
     navigator.clipboard.writeText(text);
@@ -32,11 +44,13 @@ export function Contact() {
   return (
     <section id="contact" className="py-20 lg:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          badge="Get in Touch"
-          title="Have an idea? Let's build something meaningful."
-          subtitle="Currently open for Software Development and Web Development Internships. Feel free to reach out directly or send a message below."
-        />
+        {showTitle && (
+          <SectionHeader
+            badge="Get in Touch"
+            title="Have an idea? Let's build something meaningful."
+            subtitle="Currently open for Software Development and Web Development Internships. Feel free to reach out directly or send a message below."
+          />
+        )}
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Direct Contact Cards Column */}
@@ -54,16 +68,16 @@ export function Contact() {
                 <div>
                   <div className="text-xs font-mono text-slate-400">Email</div>
                   <a
-                    href={`mailto:${personalInfo.email}`}
+                    href={`mailto:${email}`}
                     className="text-xs sm:text-sm font-semibold text-white hover:text-blue-400 transition-colors"
                   >
-                    {personalInfo.email}
+                    {email}
                   </a>
                 </div>
               </div>
 
               <button
-                onClick={() => copyToClipboard(personalInfo.email, "email")}
+                onClick={() => copyToClipboard(email, "email")}
                 className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
                 title="Copy Email"
                 aria-label="Copy Email address"
@@ -85,16 +99,16 @@ export function Contact() {
                 <div>
                   <div className="text-xs font-mono text-slate-400">Phone</div>
                   <a
-                    href={`tel:${personalInfo.phone}`}
+                    href={`tel:${phone}`}
                     className="text-xs sm:text-sm font-semibold text-white hover:text-emerald-400 transition-colors"
                   >
-                    +91 {personalInfo.phone}
+                    +91 {phone}
                   </a>
                 </div>
               </div>
 
               <button
-                onClick={() => copyToClipboard(personalInfo.phone, "phone")}
+                onClick={() => copyToClipboard(phone, "phone")}
                 className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
                 title="Copy Phone"
                 aria-label="Copy phone number"
@@ -122,7 +136,7 @@ export function Contact() {
               </div>
 
               <a
-                href={personalInfo.linkedin}
+                href={linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
@@ -147,7 +161,7 @@ export function Contact() {
               </div>
 
               <a
-                href={personalInfo.github}
+                href={github}
                 target="_blank"
                 rel="noreferrer"
                 className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
@@ -160,7 +174,7 @@ export function Contact() {
             {/* Location Card */}
             <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800/60 flex items-center gap-3 text-xs text-slate-400">
               <MapPin className="w-4 h-4 text-cyan-400 flex-shrink-0" />
-              <span>Location: Haldia, West Bengal, India</span>
+              <span>Location: {location}</span>
             </div>
           </div>
 
@@ -179,4 +193,3 @@ export function Contact() {
     </section>
   );
 }
-

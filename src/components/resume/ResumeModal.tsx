@@ -5,14 +5,26 @@ import { Modal } from "../ui/Modal";
 import { personalInfo, educationList, experienceTimeline, technicalSkills, achievements } from "@/data/portfolioData";
 import { featuredProjects } from "@/data/projectsData";
 import { Printer, Download, Copy, Check, ExternalLink } from "lucide-react";
+import { PersonalProfile, ResumeMeta } from "@/lib/db";
 
 interface ResumeModalProps {
   isOpen: boolean;
   onClose: () => void;
+  profile?: PersonalProfile;
+  resumeMeta?: ResumeMeta;
 }
 
-export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
+export function ResumeModal({ isOpen, onClose, profile, resumeMeta }: ResumeModalProps) {
   const [copied, setCopied] = useState(false);
+
+  const name = profile?.name || personalInfo.name;
+  const title = profile?.title || personalInfo.title;
+  const location = profile?.location || personalInfo.location;
+  const phone = profile?.phone || personalInfo.phone;
+  const email = profile?.email || personalInfo.email;
+  const linkedin = profile?.linkedin || personalInfo.linkedin;
+  const github = profile?.github || personalInfo.github;
+  const objective = profile?.careerObjective || personalInfo.careerObjective;
 
   const handlePrint = () => {
     window.print();
@@ -20,13 +32,13 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
   const handleCopyText = () => {
     const textContent = `
-ANIRUDH RISHI
-${personalInfo.title}
-Haldia, West Bengal, India | Phone: ${personalInfo.phone} | Email: ${personalInfo.email}
-LinkedIn: ${personalInfo.linkedin} | GitHub: ${personalInfo.github}
+${name.toUpperCase()}
+${title}
+${location} | Phone: ${phone} | Email: ${email}
+LinkedIn: ${linkedin} | GitHub: ${github}
 
 CAREER OBJECTIVE
-${personalInfo.careerObjective}
+${objective}
 
 EDUCATION
 ${educationList.map(e => `${e.institution} — ${e.degree} (${e.duration})\n${e.details.join("; ")}`).join("\n\n")}
@@ -59,24 +71,39 @@ ${achievements.map(a => `- ${a.title} (${a.year}): ${a.description}`).join("\n")
               Verified Candidate Profile
             </span>
             <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Anirudh Rishi — Engineering Resume
+              {name} — Engineering Resume
             </h2>
+            {resumeMeta?.lastUpdated && (
+              <span className="text-[11px] text-slate-500 font-mono">
+                Last updated: {resumeMeta.lastUpdated}
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-2">
+            {resumeMeta?.fileUrl && (
+              <a
+                href={resumeMeta.fileUrl}
+                download
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition-colors cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download PDF</span>
+              </a>
+            )}
             <button
               onClick={handlePrint}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors cursor-pointer shadow-lg shadow-blue-600/20"
             >
               <Printer className="w-4 h-4" />
-              <span>Print / Save PDF</span>
+              <span>Print Layout</span>
             </button>
             <button
               onClick={handleCopyText}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition-colors cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-              <span>{copied ? "Copied Plaintext!" : "Copy Text"}</span>
+              <span>{copied ? "Copied!" : "Copy Text"}</span>
             </button>
           </div>
         </div>
@@ -86,21 +113,21 @@ ${achievements.map(a => `- ${a.title} (${a.year}): ${a.description}`).join("\n")
           {/* Header */}
           <div className="border-b border-slate-800 pb-5">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Anirudh Rishi
+              {name}
             </h1>
             <p className="text-blue-400 font-medium text-sm sm:text-base mt-0.5">
-              Computer Science Undergraduate | Full-Stack Developer
+              {title}
             </p>
             <div className="flex flex-wrap gap-y-1 gap-x-4 text-xs text-slate-400 mt-2.5">
-              <span>📍 {personalInfo.location}</span>
-              <span>📞 {personalInfo.phone}</span>
-              <a href={`mailto:${personalInfo.email}`} className="text-cyan-400 hover:underline">
-                ✉️ {personalInfo.email}
+              <span>📍 {location}</span>
+              <span>📞 {phone}</span>
+              <a href={`mailto:${email}`} className="text-cyan-400 hover:underline">
+                ✉️ {email}
               </a>
-              <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">
+              <a href={linkedin} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">
                 💼 LinkedIn
               </a>
-              <a href={personalInfo.github} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">
+              <a href={github} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">
                 🐙 GitHub
               </a>
             </div>
@@ -112,7 +139,7 @@ ${achievements.map(a => `- ${a.title} (${a.year}): ${a.description}`).join("\n")
               Career Objective
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              {personalInfo.careerObjective}
+              {objective}
             </p>
           </div>
 
@@ -222,4 +249,3 @@ ${achievements.map(a => `- ${a.title} (${a.year}): ${a.description}`).join("\n")
     </Modal>
   );
 }
-

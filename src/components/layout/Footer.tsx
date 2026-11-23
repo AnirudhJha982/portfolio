@@ -1,16 +1,26 @@
 "use client";
 
 import React from "react";
-import { personalInfo } from "@/data/portfolioData";
 import { Github, Linkedin } from "../ui/Icons";
 import { Mail, ArrowUp } from "lucide-react";
+import { PersonalProfile } from "@/lib/db";
 
-export function Footer() {
+interface FooterProps {
+  profile?: PersonalProfile;
+}
+
+export function Footer({ profile }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const name = profile?.name || "Anirudh Rishi";
+  const title = profile?.title || "Computer Science Undergraduate | Full-Stack Developer";
+  const github = profile?.github || "https://github.com/AnirudhJha982";
+  const linkedin = profile?.linkedin || "https://linkedin.com/in/anirudh-rishi";
+  const email = profile?.email || "jhaanirudh982@gmail.com";
 
   return (
     <footer className="border-t border-slate-800/90 bg-[#04060b] py-12 sm:py-16 relative">
@@ -23,18 +33,18 @@ export function Footer() {
                 AR
               </div>
               <span className="text-lg font-bold text-white tracking-tight">
-                {personalInfo.name}
+                {name}
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-1">
-              {personalInfo.title}
+              {title}
             </p>
           </div>
 
           {/* Social Links */}
           <div className="flex items-center gap-3">
             <a
-              href={personalInfo.github}
+              href={github}
               target="_blank"
               rel="noreferrer"
               className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-colors"
@@ -44,7 +54,7 @@ export function Footer() {
               <Github className="w-4 h-4" />
             </a>
             <a
-              href={personalInfo.linkedin}
+              href={linkedin}
               target="_blank"
               rel="noreferrer"
               className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-colors"
@@ -54,7 +64,7 @@ export function Footer() {
               <Linkedin className="w-4 h-4" />
             </a>
             <a
-              href={`mailto:${personalInfo.email}`}
+              href={`mailto:${email}`}
               className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-colors"
               title="Email"
               aria-label="Send Email"
@@ -76,7 +86,7 @@ export function Footer() {
         {/* Footer Bottom Note */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs text-slate-500 font-mono">
           <div>
-            &copy; {currentYear} Anirudh Rishi. All rights reserved.
+            &copy; {currentYear} {name}. All rights reserved.
           </div>
           <div className="text-slate-400">
             &quot;Designed and built with curiosity, creativity and code.&quot;
@@ -86,4 +96,3 @@ export function Footer() {
     </footer>
   );
 }
-

@@ -2,20 +2,30 @@ import React from "react";
 import { achievements } from "@/data/portfolioData";
 import { SectionHeader } from "../ui/SectionHeader";
 import { Badge } from "../ui/Badge";
-import { Trophy, CheckCircle, ExternalLink, ShieldCheck, Star } from "lucide-react";
+import { Trophy, ExternalLink, ShieldCheck } from "lucide-react";
+import { AchievementItemData } from "@/lib/db";
 
-export function Achievements() {
+interface AchievementsProps {
+  achievementsList?: AchievementItemData[];
+  showTitle?: boolean;
+}
+
+export function Achievements({ achievementsList, showTitle = true }: AchievementsProps) {
+  const list = achievementsList?.length ? achievementsList : achievements;
+
   return (
     <section id="achievements" className="py-20 lg:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          badge="Verified Milestones"
-          title="Honors & Achievements"
-          subtitle="Documented outcomes from competitive hackathons, university tournament finals, and cloud skill programs."
-        />
+        {showTitle && (
+          <SectionHeader
+            badge="Verified Milestones"
+            title="Honors & Achievements"
+            subtitle="Documented outcomes from competitive hackathons, university tournament finals, and cloud skill programs."
+          />
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
-          {achievements.map((item) => (
+          {list.map((item) => (
             <div
               key={item.id}
               className="rounded-2xl bg-[#090d16] border border-slate-800/90 p-6 sm:p-7 flex flex-col justify-between hover:border-slate-700 hover:shadow-xl hover:shadow-blue-950/20 transition-all duration-300 group"
@@ -72,4 +82,3 @@ export function Achievements() {
     </section>
   );
 }
-

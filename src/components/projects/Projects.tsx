@@ -6,7 +6,12 @@ import { SectionHeader } from "../ui/SectionHeader";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectDetailModal } from "./ProjectDetailModal";
 
-export function Projects() {
+interface ProjectsProps {
+  projectsList?: (Project & { slug?: string; status?: string })[];
+  showTitle?: boolean;
+}
+
+export function Projects({ projectsList, showTitle = true }: ProjectsProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -18,19 +23,25 @@ export function Projects() {
     "Systems & API",
   ];
 
+  const sourceProjects = projectsList?.length
+    ? (projectsList.filter((p) => p.status !== "draft" && p.status !== "archived") as Project[])
+    : featuredProjects;
+
   const filteredProjects =
     selectedCategory === "All"
-      ? featuredProjects
-      : featuredProjects.filter((p) => p.category === selectedCategory);
+      ? sourceProjects
+      : sourceProjects.filter((p) => p.category === selectedCategory);
 
   return (
     <section id="projects" className="py-20 lg:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          badge="Engineering Showcase"
-          title="Featured Projects"
-          subtitle="Real-world software products built with modern frameworks, complex constraint optimization engines, and multilingual architectures."
-        />
+        {showTitle && (
+          <SectionHeader
+            badge="Engineering Showcase"
+            title="Featured Projects"
+            subtitle="Real-world software products built with modern frameworks, complex constraint optimization engines, and multilingual architectures."
+          />
+        )}
 
         {/* Category Filters */}
         <div className="flex items-center justify-center flex-wrap gap-2 mb-12">
@@ -70,4 +81,3 @@ export function Projects() {
     </section>
   );
 }
-

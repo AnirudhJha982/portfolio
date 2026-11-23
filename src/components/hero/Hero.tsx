@@ -1,64 +1,71 @@
 "use client";
 
 import React from "react";
-import { personalInfo } from "@/data/portfolioData";
 import { TerminalHero } from "./TerminalHero";
 import { Github, Linkedin } from "../ui/Icons";
-import {
-  FileText,
-  Mail,
-  MapPin,
-  ArrowDown,
-  Sparkles,
-  ExternalLink,
-  ChevronRight,
-  Code2,
-} from "lucide-react";
+import { FileText, Mail, MapPin, ArrowDown } from "lucide-react";
+import { PersonalProfile, HeroContent } from "@/lib/db";
 
 interface HeroProps {
-  onOpenResume: () => void;
-  onOpenContact: () => void;
+  profile?: PersonalProfile;
+  hero?: HeroContent;
+  onOpenResume?: () => void;
+  onOpenContact?: () => void;
 }
 
-export function Hero({ onOpenResume, onOpenContact }: HeroProps) {
+export function Hero({ profile, hero, onOpenResume, onOpenContact }: HeroProps) {
   const scrollToProjects = () => {
     document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const name = profile?.name || "Anirudh Rishi";
+  const title = profile?.title || "Computer Science Undergraduate | Full-Stack Developer";
+  const location = profile?.location || "Haldia, West Bengal, India";
+  const github = profile?.github || "https://github.com/AnirudhJha982";
+  const linkedin = profile?.linkedin || "https://linkedin.com/in/anirudh-rishi";
+
+  const line1 = hero?.headlineLine1 || "Building Digital Experiences.";
+  const line2 = hero?.headlineLine2 || "Solving Real-World Problems.";
+  const subheadline = hero?.subheadline || "I'm Anirudh Rishi, a Computer Science undergraduate and developer passionate about building scalable web applications, intelligent software solutions and meaningful digital products.";
+  const badgeText = hero?.availabilityBadge || "Open for SDE / Web Dev Internships";
+  const showBadge = hero?.showAvailability !== false;
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Authentic Personal Information & CTAs */}
+          {/* Left Column: Personal Information & CTAs */}
           <div className="lg:col-span-7 space-y-6 sm:space-y-8 text-left">
             {/* Live Availability Badge & Location */}
             <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Open for SDE / Web Dev Internships</span>
-              </div>
+              {showBadge && (
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>{badgeText}</span>
+                </div>
+              )}
               <div className="inline-flex items-center gap-1.5 text-xs text-slate-400 font-medium">
                 <MapPin className="w-3.5 h-3.5 text-slate-500" />
-                <span>{personalInfo.location}</span>
+                <span>{location}</span>
               </div>
             </div>
 
             {/* Candidate Identity */}
             <div className="space-y-1">
               <span className="text-sm font-semibold tracking-wider uppercase text-cyan-400 font-mono">
-                {personalInfo.name} · {personalInfo.title}
+                {name} · {title}
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                {personalInfo.heroHeadline.line1}{" "}
+                {line1}{" "}
                 <span className="text-gradient-primary block">
-                  {personalInfo.heroHeadline.line2}
+                  {line2}
                 </span>
               </h1>
             </div>
 
-            {/* Supporting Authentic Bio */}
+            {/* Supporting Bio */}
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
-              {personalInfo.heroSubheadline}
+              {subheadline}
             </p>
 
             {/* Key Engineering Credentials Summary */}
@@ -80,26 +87,30 @@ export function Hero({ onOpenResume, onOpenContact }: HeroProps) {
             {/* Buttons: GitHub, LinkedIn, Download Resume, Contact Me */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               {/* Resume Button */}
-              <button
-                onClick={onOpenResume}
-                className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-xl shadow-blue-600/25 hover:shadow-blue-600/40 transition-all hover:scale-[1.02] cursor-pointer"
-              >
-                <FileText className="w-4 h-4" />
-                <span>Download Resume</span>
-              </button>
+              {onOpenResume && (
+                <button
+                  onClick={onOpenResume}
+                  className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-xl shadow-blue-600/25 hover:shadow-blue-600/40 transition-all hover:scale-[1.02] cursor-pointer"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>{hero?.ctaResumeText || "Download Resume"}</span>
+                </button>
+              )}
 
               {/* Contact Me Button */}
-              <button
-                onClick={onOpenContact}
-                className="flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 text-white font-semibold text-sm border border-slate-700/80 hover:border-slate-600 transition-all hover:scale-[1.02] cursor-pointer"
-              >
-                <Mail className="w-4 h-4 text-cyan-400" />
-                <span>Contact Me</span>
-              </button>
+              {onOpenContact && (
+                <button
+                  onClick={onOpenContact}
+                  className="flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 text-white font-semibold text-sm border border-slate-700/80 hover:border-slate-600 transition-all hover:scale-[1.02] cursor-pointer"
+                >
+                  <Mail className="w-4 h-4 text-cyan-400" />
+                  <span>{hero?.ctaContactText || "Contact Me"}</span>
+                </button>
+              )}
 
               {/* GitHub Button */}
               <a
-                href={personalInfo.github}
+                href={github}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-sm border border-slate-800 hover:border-slate-700 transition-all cursor-pointer"
@@ -111,7 +122,7 @@ export function Hero({ onOpenResume, onOpenContact }: HeroProps) {
 
               {/* LinkedIn Button */}
               <a
-                href={personalInfo.linkedin}
+                href={linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-sm border border-slate-800 hover:border-slate-700 transition-all cursor-pointer"
@@ -144,4 +155,3 @@ export function Hero({ onOpenResume, onOpenContact }: HeroProps) {
     </section>
   );
 }
-

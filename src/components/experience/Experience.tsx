@@ -2,9 +2,15 @@ import React from "react";
 import { experienceTimeline } from "@/data/portfolioData";
 import { SectionHeader } from "../ui/SectionHeader";
 import { Badge } from "../ui/Badge";
-import { Briefcase, Calendar, CheckCircle2, Award, HeartHandshake } from "lucide-react";
+import { Calendar, CheckCircle2 } from "lucide-react";
+import { ExperienceItemData } from "@/lib/db";
 
-export function Experience() {
+interface ExperienceProps {
+  experienceList?: ExperienceItemData[];
+  showTitle?: boolean;
+}
+
+export function Experience({ experienceList, showTitle = true }: ExperienceProps) {
   const getTypeBadge = (type: string) => {
     switch (type) {
       case "Technical Society":
@@ -18,17 +24,21 @@ export function Experience() {
     }
   };
 
+  const list = experienceList?.length ? experienceList : experienceTimeline;
+
   return (
     <section id="experience" className="py-20 lg:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          badge="Leadership & Collaboration"
-          title="Experience & Extracurricular Activities"
-          subtitle="Authentic roles and hands-on contributions across collegiate technical societies, open-source hackathons, and community mentorship initiatives."
-        />
+        {showTitle && (
+          <SectionHeader
+            badge="Leadership & Collaboration"
+            title="Experience & Extracurricular Activities"
+            subtitle="Authentic roles and hands-on contributions across collegiate technical societies, open-source hackathons, and community mentorship initiatives."
+          />
+        )}
 
         <div className="max-w-4xl mx-auto space-y-8">
-          {experienceTimeline.map((item, index) => (
+          {list.map((item, index) => (
             <div
               key={index}
               className="relative rounded-2xl bg-[#090d16] border border-slate-800/90 p-6 sm:p-8 hover:border-slate-700 transition-all duration-300 hover:shadow-xl hover:shadow-blue-950/20"
@@ -88,4 +98,3 @@ export function Experience() {
     </section>
   );
 }
-

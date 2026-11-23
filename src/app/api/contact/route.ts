@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { db } from "@/lib/db";
 
 export async function POST(request: Request) {
   try {
@@ -20,14 +21,13 @@ export async function POST(request: Request) {
       );
     }
 
-    // Server-side validation succeeded.
-    // In production, an email service (Resend, SendGrid, Nodemailer) or webhook sends the notification.
-    console.log(`[Contact Form Received] From: ${name} <${email}> | Subject: ${subject || "General Inquiry"}`);
-    console.log(`Message: ${message}`);
+    // Save directly to persistent CMS database
+    const saved = db.addMessage(name.trim(), email.trim(), subject?.trim() || "General Inquiry", message.trim());
 
     return NextResponse.json({
       success: true,
-      message: "Message received successfully! Anirudh will reply shortly.",
+      message: "Message received successfully! Anirudh will reply promptly.",
+      id: saved.id,
     });
   } catch (error) {
     console.error("Error processing contact form:", error);
@@ -37,4 +37,3 @@ export async function POST(request: Request) {
     );
   }
 }
-
