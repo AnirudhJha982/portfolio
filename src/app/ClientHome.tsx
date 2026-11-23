@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { PortfolioData } from "@/lib/db";
 import { BackgroundGlow } from "@/components/hero/BackgroundGlow";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/about/About";
@@ -42,6 +43,7 @@ export default function ClientHome({ data }: { data: PortfolioData }) {
     <main className="relative min-h-screen bg-[#05070d] text-slate-100 selection:bg-blue-600/30 selection:text-white">
       {/* Dynamic Background Atmosphere */}
       <BackgroundGlow />
+      <ScrollProgress />
 
       {/* Global Navigation */}
       <Navbar
