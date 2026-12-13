@@ -1,9 +1,5 @@
-import { db } from "@/lib/db";
-import ClientHome from "./ClientHome";
+import PortfolioExperience from '@/components/PortfolioExperience';
 
-export const revalidate = 60; // Revalidate every minute
-
-export default function Home() {
-  const publishedData = db.getPublishedData();
-  return <ClientHome data={publishedData} />;
+export default function HomePage() {
+  return <PortfolioExperience />;
 }

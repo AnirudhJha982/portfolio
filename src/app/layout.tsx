@@ -1,67 +1,84 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata, Viewport } from 'next';
+import { Anton, Cinzel, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import { CONTACT_INFO, PROFILE } from '@/data/portfolio';
+import './globals.css';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const anton = Anton({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-anton',
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-cinzel',
+  display: 'swap',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: "#05070d",
-  width: "device-width",
+  themeColor: '#040814',
+  width: 'device-width',
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: "Anirudh Rishi — Full-Stack Web Developer & SDE Intern Candidate",
-  description:
-    "Official developer portfolio of Anirudh Rishi, a Computer Science undergraduate at Haldia Institute of Technology. Experienced in React, Next.js, TypeScript, Python, MongoDB, and Google OR-Tools constraint optimization.",
+  metadataBase: new URL(PROFILE.seo.siteUrl),
+  title: PROFILE.seo.title,
+  description: PROFILE.seo.description,
   keywords: [
-    "Anirudh Rishi",
-    "Full-Stack Developer",
-    "Software Development Engineer Intern",
-    "Haldia Institute of Technology",
-    "Next.js Developer",
-    "TypeScript",
-    "React",
-    "Python",
-    "MongoDB",
-    "CampusOS AI",
-    "Smart India Hackathon",
-    "IIT Bhubaneswar Finalist",
-    "Developer Portfolio",
+    'Anirudh Rishi',
+    'Full-Stack Developer',
+    'Computer Science and Engineering',
+    'Haldia Institute of Technology',
+    'VetoGrid',
+    'Mandi Marg',
+    'JOURNIX',
+    'Railway Information System',
+    'Next.js Portfolio',
+    'Three.js 3D Portfolio',
   ],
-  authors: [{ name: "Anirudh Rishi", url: "https://github.com/AnirudhJha982" }],
-  creator: "Anirudh Rishi",
+  authors: [{ name: PROFILE.brandName, url: CONTACT_INFO.githubUrl }],
+  creator: PROFILE.brandName,
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://anirudhrishi.dev",
-    siteName: "Anirudh Rishi Portfolio",
-    title: "Anirudh Rishi — Full-Stack Developer & SDE Candidate",
-    description:
-      "Building digital experiences and solving real-world problems. Computer Science Undergraduate at Haldia Institute of Technology.",
+    type: 'website',
+    locale: 'en_IN',
+    url: '/',
+    siteName: `${PROFILE.brandName} — The Creative Universe`,
+    title: PROFILE.seo.title,
+    description: PROFILE.seo.description,
     images: [
       {
-        url: "https://avatars.githubusercontent.com/u/237312500?v=4",
-        width: 460,
-        height: 460,
-        alt: "Anirudh Rishi — Full-Stack Developer",
+        url: '/assets/anirudh-portrait.png',
+        width: 928,
+        height: 1024,
+        alt: 'Anirudh Rishi — Full-Stack Developer & CSE Student',
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Anirudh Rishi — Full-Stack Developer & SDE Candidate",
-    description:
-      "Building digital experiences and solving real-world problems with React, Next.js, Python, and MongoDB.",
-    images: ["https://avatars.githubusercontent.com/u/237312500?v=4"],
+    card: 'summary_large_image',
+    title: PROFILE.seo.title,
+    description: PROFILE.seo.description,
+    images: ['/assets/anirudh-portrait.png'],
   },
   robots: {
     index: true,
@@ -71,15 +88,43 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: PROFILE.brandName,
+    jobTitle: PROFILE.professionalTitle,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Haldia',
+      addressRegion: 'West Bengal',
+      addressCountry: 'IN',
+    },
+    email: `mailto:${CONTACT_INFO.email}`,
+    telephone: CONTACT_INFO.phoneRaw,
+    sameAs: [CONTACT_INFO.githubUrl, CONTACT_INFO.linkedinUrl],
+  };
+
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark scroll-smooth`}
+      suppressHydrationWarning
+      className={`${anton.variable} ${cinzel.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#05070d] text-slate-100 font-sans antialiased">
+      <body suppressHydrationWarning className="min-h-screen bg-[#040814] font-sans text-[#F8FAFC] antialiased selection:bg-[#38BDF8] selection:text-[#040814]">
+        <a
+          href="#hero"
+          suppressHydrationWarning
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-[#38BDF8] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#040814]"
+        >
+          Skip to content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
     </html>

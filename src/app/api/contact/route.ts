@@ -1,39 +1,120 @@
-import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { NextResponse } from 'next/server';
+import { CONTACT_INFO } from '@/data/portfolio';
+
+interface ContactPayload {
+  name: string;
+  projectIdea: string;
+  message: string;
+}
+
+function sanitizeText(value: unknown, maxLength: number): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLength);
+}
+
+function buildMailtoUrl(payload: ContactPayload): string {
+  const subject = encodeURIComponent(
+    `[Portfolio Signal] ${payload.projectIdea} — from ${payload.name}`
+  );
+  const body = encodeURIComponent(
+    `Name: ${payload.name}\nProject / Idea: ${payload.projectIdea}\n\nMessage:\n${payload.message}\n\n---\nSent via Anirudh Rishi — The Creative Universe`
+  );
+  return `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
+}
 
 export async function POST(request: Request) {
+  let body: unknown;
   try {
-    const body = await request.json();
-    const { name, email, subject, message } = body;
-
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: "Name, email, and message are required fields." },
-        { status: 400 }
-      );
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: "Please provide a valid email address." },
-        { status: 400 }
-      );
-    }
-
-    // Save directly to persistent CMS database
-    const saved = db.addMessage(name.trim(), email.trim(), subject?.trim() || "General Inquiry", message.trim());
-
-    return NextResponse.json({
-      success: true,
-      message: "Message received successfully! Anirudh will reply promptly.",
-      id: saved.id,
-    });
-  } catch (error) {
-    console.error("Error processing contact form:", error);
+    body = await request.json();
+  } catch {
     return NextResponse.json(
-      { error: "Internal server error. Please email directly at jhaanirudh982@gmail.com" },
-      { status: 500 }
+      { ok: false, error: 'Invalid JSON request payload.' },
+      { status: 400 }
     );
   }
+
+  const record = (typeof body === 'object' && body !== null ? body : {}) as Record<
+    string,
+    unknown
+  >;
+
+  const name = sanitizeText(record.name, 100);
+  const projectIdea = sanitizeText(record.projectIdea, 160);
+  const message = sanitizeText(record.message, 2500);
+
+  if (name.length < 2) {
+    return NextResponse.json(
+      { ok: false, error: 'Please enter your name (at least 2 characters).' },
+      { status: 422 }
+    );
+  }
+  if (projectIdea.length < 3) {
+    return NextResponse.json(
+      { ok: false, error: 'Please summarize your project or idea (at least 3 characters).' },
+      { status: 422 }
+    );
+  }
+  if (message.length < 10) {
+    return NextResponse.json(
+      { ok: false, error: 'Please include a short brief (at least 10 characters).' },
+      { status: 422 }
+    );
+  }
+
+  const mailtoUrl = buildMailtoUrl({ name, projectIdea, message });
+
+  // Optional Resend integration if server-side API key is configured in environment
+  const resendKey = process.env.RESEND_API_KEY;
+  if (resendKey) {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: process.env.CONTACT_FROM_EMAIL ?? 'Portfolio Signal <onboarding@resend.dev>',
+          to: [CONTACT_INFO.email],
+          subject: `[Portfolio Signal] ${projectIdea} — ${name}`,
+          text: `Name: ${name}\nProject / Idea: ${projectIdea}\n\nMessage:\n${message}`,
+        }),
+      });
+
+      if (res.ok) {
+        return NextResponse.json({
+          ok: true,
+          mode: 'server-delivered',
+          mailtoUrl,
+        });
+      }
+      // Fall through cleanly if mail relay rejected/failed
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            'Mail relay rejected delivery. Use the direct email client fallback below.',
+          mailtoUrl,
+        },
+        { status: 502 }
+      );
+    } catch {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            'Could not reach mail relay. Use the direct email client fallback below.',
+          mailtoUrl,
+        },
+        { status: 502 }
+      );
+    }
+  }
+
+  // Honest fallback when no server email provider is configured
+  return NextResponse.json({
+    ok: true,
+    mode: 'mailto-fallback',
+    mailtoUrl,
+  });
 }
