@@ -120,40 +120,47 @@ export default function PortfolioExperience() {
   const [hoveredTech, setHoveredTech] = useState<Technology | null>(null);
   const [inspectingTech, setInspectingTech] = useState<Technology | null>(null);
 
-  // Timeline state (Education, Certifications & Involvement across 6 epochs)
+  // Timeline state (Education, Certifications, Leadership & Involvement across 6 epochs)
   const [timelineFilter, setTimelineFilter] = useState<TimelineCategory>('ALL');
   const [selectedArcIndex, setSelectedArcIndex] = useState<number | null>(null);
-  const [scrollEpochIndex, setScrollEpochIndex] = useState(0);
-  const [recordOffset, setRecordOffset] = useState(0);
+  const [activeMilestoneIndex, setActiveMilestoneIndex] = useState(0);
   const [verifyingMilestone, setVerifyingMilestone] = useState<Milestone | null>(null);
 
-  // Projects Cinema Gallery state (4 featured exhibits)
+  // Projects Cinema Gallery state (7 featured exhibits)
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
   const [projectDossierOpen, setProjectDossierOpen] = useState(false);
 
-  const filteredMilestones = useMemo(() => {
-    const byCat =
+  const filteredMilestones = useMemo(
+    () =>
       timelineFilter === 'ALL'
         ? MILESTONES
-        : MILESTONES.filter((m) => m.category === timelineFilter);
-    if (selectedArcIndex !== null) {
-      const exact = byCat.filter((m) => m.arcIndex === selectedArcIndex);
-      if (exact.length > 0) return exact;
-    }
-    return byCat;
-  }, [timelineFilter, selectedArcIndex]);
+        : MILESTONES.filter((m) => m.category === timelineFilter),
+    [timelineFilter]
+  );
+  const filteredMilestonesRef = useRef(filteredMilestones);
+  useEffect(() => {
+    filteredMilestonesRef.current = filteredMilestones;
+  }, [filteredMilestones]);
 
-  const effectiveEpoch = selectedArcIndex ?? scrollEpochIndex;
-
-  const epochMilestones = useMemo(() => {
-    const exact = filteredMilestones.filter((m) => m.arcIndex === effectiveEpoch);
-    return exact.length > 0 ? exact : filteredMilestones;
-  }, [filteredMilestones, effectiveEpoch]);
-
+  const safeMilestoneIndex = Math.min(
+    Math.max(0, activeMilestoneIndex),
+    Math.max(0, filteredMilestones.length - 1)
+  );
   const focusedMilestone =
-    epochMilestones[recordOffset % Math.max(1, epochMilestones.length)] ??
-    filteredMilestones[0] ??
-    MILESTONES[0]!;
+    filteredMilestones[safeMilestoneIndex] ?? MILESTONES[0]!;
+  const effectiveEpoch = selectedArcIndex ?? focusedMilestone.arcIndex;
+
+  const techPool = useMemo(() => {
+    const list =
+      techFilter === 'ALL'
+        ? TECHNOLOGIES
+        : TECHNOLOGIES.filter((t) => t.category === techFilter);
+    return list.length > 0 ? list : TECHNOLOGIES;
+  }, [techFilter]);
+
+  const inspectingTechIndex = inspectingTech
+    ? techPool.findIndex((t) => t.id === inspectingTech.id)
+    : -1;
 
   const selectedProject = PROJECTS[selectedProjectIndex] ?? PROJECTS[0]!;
 
@@ -196,7 +203,7 @@ export default function PortfolioExperience() {
 
         if (
           epochOverrideRef.current.active &&
-          Math.abs(progress.timeline - epochOverrideRef.current.atProgress) > 0.08
+          Math.abs(progress.timeline - epochOverrideRef.current.atProgress) > 0.14
         ) {
           epochOverrideRef.current.active = false;
           setSelectedArcIndex(null);
@@ -208,13 +215,19 @@ export default function PortfolioExperience() {
         );
         if (prevTimelineEpochRef.current !== nextEpoch) {
           prevTimelineEpochRef.current = nextEpoch;
-          setScrollEpochIndex(nextEpoch);
-          setRecordOffset(0);
+          if (!epochOverrideRef.current.active) {
+            const matchIdx = filteredMilestonesRef.current.findIndex(
+              (m) => m.arcIndex === nextEpoch
+            );
+            if (matchIdx >= 0) {
+              setActiveMilestoneIndex(matchIdx);
+            }
+          }
         }
 
         if (
           projectOverrideRef.current.active &&
-          Math.abs(progress.projects - projectOverrideRef.current.atProgress) > 0.08
+          Math.abs(progress.projects - projectOverrideRef.current.atProgress) > 0.14
         ) {
           projectOverrideRef.current.active = false;
         }
@@ -268,50 +281,69 @@ export default function PortfolioExperience() {
 
   const handleStepTech = useCallback(
     (delta: number) => {
-      if (!inspectingTech) return;
-      const list =
-        techFilter === 'ALL'
-          ? TECHNOLOGIES
-          : TECHNOLOGIES.filter((t) => t.category === techFilter);
-      const pool = list.length > 0 ? list : TECHNOLOGIES;
-      const idx = pool.findIndex((t) => t.id === inspectingTech.id);
-      const next = pool[(Math.max(0, idx) + delta + pool.length) % pool.length];
+      if (!inspectingTech || techPool.length === 0) return;
+      const currentIdx = Math.max(0, inspectingTechIndex);
+      const nextIdx = Math.min(techPool.length - 1, Math.max(0, currentIdx + delta));
+      if (nextIdx === currentIdx) return;
+      const next = techPool[nextIdx];
       if (next) setInspectingTech(next);
     },
-    [inspectingTech, techFilter]
+    [inspectingTech, inspectingTechIndex, techPool]
   );
 
   const handleChangeTimelineFilter = useCallback((cat: TimelineCategory) => {
-    setTimelineFilter(cat);
-    setSelectedArcIndex(null);
-    setRecordOffset(0);
-    epochOverrideRef.current.active = false;
-  }, []);
-
-  const handleSelectEpoch = useCallback((arcIndex: number | null) => {
-    if (arcIndex === null) {
-      epochOverrideRef.current.active = false;
-      setSelectedArcIndex(null);
-      return;
-    }
+    const nextList =
+      cat === 'ALL' ? MILESTONES : MILESTONES.filter((m) => m.category === cat);
     epochOverrideRef.current = {
-      active: true,
+      active: cat !== 'ALL',
       atProgress: sceneProgressRef.current.timeline,
     };
-    setRecordOffset(0);
-    setSelectedArcIndex((prev) => (prev === arcIndex ? null : arcIndex));
+    setTimelineFilter(cat);
+    setActiveMilestoneIndex(0);
+    setSelectedArcIndex(cat === 'ALL' ? null : (nextList[0]?.arcIndex ?? null));
   }, []);
+
+  const handleSelectEpoch = useCallback(
+    (arcIndex: number | null) => {
+      if (arcIndex === null) {
+        epochOverrideRef.current.active = false;
+        setSelectedArcIndex(null);
+        return;
+      }
+      epochOverrideRef.current = {
+        active: true,
+        atProgress: sceneProgressRef.current.timeline,
+      };
+      setSelectedArcIndex(arcIndex);
+      const matchIdx = filteredMilestones.findIndex((m) => m.arcIndex === arcIndex);
+      if (matchIdx >= 0) {
+        setActiveMilestoneIndex(matchIdx);
+      }
+    },
+    [filteredMilestones]
+  );
 
   const handleStepRecord = useCallback(
     (delta: number) => {
-      const len = Math.max(1, epochMilestones.length);
-      setRecordOffset((prev) => (prev + delta + len) % len);
+      const len = filteredMilestones.length;
+      if (len === 0) return;
+      const nextIdx = Math.min(len - 1, Math.max(0, safeMilestoneIndex + delta));
+      if (nextIdx === safeMilestoneIndex) return;
+      const nextMilestone = filteredMilestones[nextIdx];
+      epochOverrideRef.current = {
+        active: true,
+        atProgress: sceneProgressRef.current.timeline,
+      };
+      setActiveMilestoneIndex(nextIdx);
+      if (nextMilestone) {
+        setSelectedArcIndex(nextMilestone.arcIndex);
+      }
     },
-    [epochMilestones.length]
+    [filteredMilestones, safeMilestoneIndex]
   );
 
   const handleFocusProject = useCallback((idx: number, openModal = false) => {
-    const normalized = ((idx % PROJECTS.length) + PROJECTS.length) % PROJECTS.length;
+    const normalized = Math.min(PROJECTS.length - 1, Math.max(0, idx));
     projectOverrideRef.current = {
       active: true,
       atProgress: sceneProgressRef.current.projects,
@@ -323,17 +355,22 @@ export default function PortfolioExperience() {
     }
   }, []);
 
-  const handleStepProject = useCallback((delta: number) => {
-    setSelectedProjectIndex((prev) => {
-      const next = (prev + delta + PROJECTS.length) % PROJECTS.length;
+  const handleStepProject = useCallback(
+    (delta: number) => {
+      const next = Math.min(
+        PROJECTS.length - 1,
+        Math.max(0, selectedProjectIndex + delta)
+      );
+      if (next === selectedProjectIndex) return;
       projectOverrideRef.current = {
         active: true,
         atProgress: sceneProgressRef.current.projects,
       };
       prevProjectIdxRef.current = next;
-      return next;
-    });
-  }, []);
+      setSelectedProjectIndex(next);
+    },
+    [selectedProjectIndex]
+  );
 
   const handleContactChannel = useCallback(
     (id: 'github' | 'linkedin' | 'phone' | 'email') => {
@@ -454,6 +491,7 @@ export default function PortfolioExperience() {
                 onChangeFilter={handleChangeTimelineFilter}
                 filteredMilestones={filteredMilestones}
                 focusedMilestone={focusedMilestone}
+                activeIndex={safeMilestoneIndex}
                 effectiveEpoch={effectiveEpoch}
                 selectedArcIndex={selectedArcIndex}
                 onSelectEpoch={handleSelectEpoch}
@@ -486,6 +524,8 @@ export default function PortfolioExperience() {
         {inspectingTech && (
           <TechInspectDrawer
             tech={inspectingTech}
+            canPrev={inspectingTechIndex > 0}
+            canNext={inspectingTechIndex >= 0 && inspectingTechIndex < techPool.length - 1}
             onClose={() => setInspectingTech(null)}
             onStep={handleStepTech}
           />
@@ -495,6 +535,8 @@ export default function PortfolioExperience() {
           <ProjectDetailModal
             project={selectedProject}
             totalCount={PROJECTS.length}
+            canPrev={selectedProjectIndex > 0}
+            canNext={selectedProjectIndex < PROJECTS.length - 1}
             onClose={() => setProjectDossierOpen(false)}
             onStep={handleStepProject}
           />

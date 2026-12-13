@@ -171,10 +171,10 @@ function EpochTabletNode({
         epochLabel,
         milestone,
         countInEpoch,
-        false,
+        isFocused,
         isMatched
       ),
-    [epochLabel, milestone, countInEpoch, isMatched]
+    [epochLabel, milestone, countInEpoch, isFocused, isMatched]
   );
 
   useEffect(() => {
@@ -520,7 +520,10 @@ export default function GoldenClockScene({
         const isSelectedMilestoneHere = matchedInEpoch.some(
           (m) => m.id === selectedMilestoneId
         );
-        const leadMilestone = matchedInEpoch[0] ?? allInEpoch[0];
+        const leadMilestone =
+          matchedInEpoch.find((m) => m.id === selectedMilestoneId) ??
+          matchedInEpoch[0] ??
+          allInEpoch[0];
         const isMatched = matchedInEpoch.length > 0;
         const isFocused = focusedEpochIndex === idx || isSelectedMilestoneHere;
 

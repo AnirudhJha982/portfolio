@@ -24,8 +24,14 @@ export default function ProjectsWallSection({
   onSelectIndex,
   onOpenModal,
 }: ProjectsWallSectionProps) {
+  const canPrev = selectedIndex > 0;
+  const canNext = selectedIndex < PROJECTS.length - 1;
+
   const step = (delta: number) => {
-    onSelectIndex((selectedIndex + delta + PROJECTS.length) % PROJECTS.length);
+    const next = Math.min(PROJECTS.length - 1, Math.max(0, selectedIndex + delta));
+    if (next !== selectedIndex) {
+      onSelectIndex(next);
+    }
   };
 
   return (
@@ -67,17 +73,19 @@ export default function ProjectsWallSection({
               <div className="flex items-center gap-1">
                 <button
                   type="button"
+                  disabled={!canPrev}
                   onClick={() => step(-1)}
                   aria-label="Previous project"
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[#38BDF8]/25 bg-[#040814]/85 text-[#F8FAFC] transition-colors hover:border-[#38BDF8]"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[#38BDF8]/25 bg-[#040814]/85 text-[#F8FAFC] transition-colors hover:border-[#38BDF8] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#38BDF8]/25"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
+                  disabled={!canNext}
                   onClick={() => step(1)}
                   aria-label="Next project"
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[#38BDF8]/25 bg-[#040814]/85 text-[#F8FAFC] transition-colors hover:border-[#38BDF8]"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[#38BDF8]/25 bg-[#040814]/85 text-[#F8FAFC] transition-colors hover:border-[#38BDF8] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#38BDF8]/25"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
                 </button>

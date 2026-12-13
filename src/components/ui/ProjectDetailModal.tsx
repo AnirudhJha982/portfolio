@@ -9,6 +9,8 @@ import type { Project } from '@/types';
 interface ProjectDetailModalProps {
   project: Project | null;
   totalCount: number;
+  canPrev?: boolean;
+  canNext?: boolean;
   onClose: () => void;
   onStep: (delta: number) => void;
 }
@@ -16,6 +18,8 @@ interface ProjectDetailModalProps {
 export default function ProjectDetailModal({
   project,
   totalCount,
+  canPrev = true,
+  canNext = true,
   onClose,
   onStep,
 }: ProjectDetailModalProps) {
@@ -157,15 +161,17 @@ export default function ProjectDetailModal({
           <div className="flex items-center gap-2">
             <button
               type="button"
+              disabled={!canPrev}
               onClick={() => onStep(-1)}
-              className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/25 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/25 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#38BDF8]/25 disabled:hover:text-[#CBD5E1]"
             >
               <ChevronLeft className="h-3.5 w-3.5" /> PREV
             </button>
             <button
               type="button"
+              disabled={!canNext}
               onClick={() => onStep(1)}
-              className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/25 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/25 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#38BDF8]/25 disabled:hover:text-[#CBD5E1]"
             >
               NEXT <ChevronRight className="h-3.5 w-3.5" />
             </button>

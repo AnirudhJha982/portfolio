@@ -10,6 +10,7 @@ interface JourneyTimelineSectionProps {
   onChangeFilter: (cat: TimelineCategory) => void;
   filteredMilestones: Milestone[];
   focusedMilestone: Milestone;
+  activeIndex: number;
   effectiveEpoch: number;
   selectedArcIndex: number | null;
   onSelectEpoch: (arcIndex: number | null) => void;
@@ -28,9 +29,12 @@ export default function JourneyTimelineSection({
   onChangeFilter,
   filteredMilestones,
   focusedMilestone,
+  activeIndex,
   onSelectMilestone,
   onStepRecord,
 }: JourneyTimelineSectionProps) {
+  const canPrev = activeIndex > 0;
+  const canNext = activeIndex < filteredMilestones.length - 1;
   return (
     <section
       id="timeline"
@@ -83,17 +87,19 @@ export default function JourneyTimelineSection({
               <div className="flex items-center gap-1">
                 <button
                   type="button"
+                  disabled={!canPrev}
                   onClick={() => onStepRecord(-1)}
-                  aria-label="Previous milestone in epoch"
-                  className="flex h-6 w-6 items-center justify-center rounded-full border border-[#38BDF8]/25 bg-[#040814]/85 text-[#F8FAFC] transition-colors hover:border-[#38BDF8]"
+                  aria-label="Previous milestone"
+                  className="flex h-6 w-6 items-center justify-center rounded-full border border-[#38BDF8]/25 bg-[#040814]/85 text-[#F8FAFC] transition-colors hover:border-[#38BDF8] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#38BDF8]/25"
                 >
                   <ChevronLeft className="h-3 w-3" />
                 </button>
                 <button
                   type="button"
+                  disabled={!canNext}
                   onClick={() => onStepRecord(1)}
-                  aria-label="Next milestone in epoch"
-                  className="flex h-6 w-6 items-center justify-center rounded-full border border-[#38BDF8]/25 bg-[#040814]/85 text-[#F8FAFC] transition-colors hover:border-[#38BDF8]"
+                  aria-label="Next milestone"
+                  className="flex h-6 w-6 items-center justify-center rounded-full border border-[#38BDF8]/25 bg-[#040814]/85 text-[#F8FAFC] transition-colors hover:border-[#38BDF8] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#38BDF8]/25"
                 >
                   <ChevronRight className="h-3 w-3" />
                 </button>
@@ -123,7 +129,7 @@ export default function JourneyTimelineSection({
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#38BDF8]/20 pt-2.5">
               <span className="font-mono text-[9.5px] tracking-[0.06em] text-[#CBD5E1]">
-                {filteredMilestones.length} VERIFIED RECORDS
+                {activeIndex + 1} / {filteredMilestones.length} VERIFIED RECORDS
               </span>
 
               <div className="flex items-center gap-1.5">

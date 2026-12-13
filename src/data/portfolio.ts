@@ -393,16 +393,18 @@ export const MILESTONES: Milestone[] = [
   {
     id: 'hit-btech-cse',
     title: 'Haldia Institute of Technology',
-    subtitle: 'Bachelor of Technology in Computer Science and Engineering',
+    subtitle: 'B.Tech — Computer Science and Engineering',
     category: 'EDUCATION',
-    dateLabel: '2025 – 2029',
+    dateLabel: '2025–2029',
     arcIndex: 2,
-    locationOrIssuer: 'Haldia, West Bengal',
+    locationOrIssuer: 'Undergraduate Student · Haldia, West Bengal',
     summary:
-      'Pursuing Bachelor of Technology in Computer Science and Engineering with focus on full-stack development, databases, algorithms, and AI-powered applications.',
+      'Current Status: Undergraduate Student · Pursuing B.Tech — Computer Science and Engineering (2025–2029).',
     highlights: [
-      '2025 – 2029 · B.Tech in Computer Science and Engineering',
-      'Haldia, West Bengal',
+      'Institution: Haldia Institute of Technology',
+      'Degree: B.Tech — Computer Science and Engineering',
+      'Duration: 2025–2029',
+      'Current Status: Undergraduate Student',
     ],
   },
   {
