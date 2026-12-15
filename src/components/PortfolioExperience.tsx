@@ -11,7 +11,6 @@ import JourneyTimelineSection from '@/components/sections/JourneyTimelineSection
 import PortraitSpotlightSection from '@/components/sections/PortraitSpotlightSection';
 import ProjectsWallSection from '@/components/sections/ProjectsWallSection';
 import TechUniverseSection from '@/components/sections/TechUniverseSection';
-import { AudioProvider } from '@/components/ui/AudioController';
 import Navbar from '@/components/ui/Navbar';
 
 const RecruiterView = dynamic(() => import('@/components/ui/RecruiterView'));
@@ -126,8 +125,7 @@ export default function PortfolioExperience() {
   }, []);
 
   return (
-    <AudioProvider>
-      <div className="relative min-h-screen bg-[#040814] text-[#F8FAFC]">
+    <div className="relative min-h-screen bg-[#040814] text-[#F8FAFC]">
         <Navbar viewMode={viewMode} onToggleViewMode={handleToggleViewMode} />
 
         {viewMode === 'standard' ? (
@@ -192,13 +190,12 @@ export default function PortfolioExperience() {
           />
         )}
 
-        {verifyingMilestone && (
-          <CertificateVerifyModal
-            milestone={verifyingMilestone}
-            onClose={() => setVerifyingMilestone(null)}
-          />
-        )}
-      </div>
-    </AudioProvider>
+      {verifyingMilestone && (
+        <CertificateVerifyModal
+          milestone={verifyingMilestone}
+          onClose={() => setVerifyingMilestone(null)}
+        />
+      )}
+    </div>
   );
 }

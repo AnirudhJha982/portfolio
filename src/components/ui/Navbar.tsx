@@ -10,7 +10,6 @@ import {
   scrollToSection,
 } from '@/lib/scroll-engine';
 import LogoMark from '@/components/shared/LogoMark';
-import AudioController from '@/components/ui/AudioController';
 import type { NavSection } from '@/types';
 
 const PRIMARY_NAV_LINKS: { id: NavSection['id']; num: string; label: string }[] = [
@@ -204,8 +203,6 @@ export default function Navbar({ viewMode, onToggleViewMode }: NavbarProps) {
               >
                 <LogoMark src="/logos/linkedin.svg" alt="LinkedIn" className="h-3.5 w-3.5" />
               </a>
-
-              <AudioController />
 
               <button
                 type="button"
