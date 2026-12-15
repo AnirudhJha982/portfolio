@@ -29,6 +29,7 @@ export type TimelineCategory =
   | 'ALL'
   | 'EDUCATION'
   | 'CERTIFICATIONS'
+  | 'HACKATHONS'
   | 'LEADERSHIP'
   | 'INVOLVEMENT';
 

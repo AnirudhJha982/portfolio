@@ -82,7 +82,10 @@ export default function JourneyTimelineSection({
           <aside className="pointer-events-auto w-full max-w-[400px] rounded-2xl border border-[#38BDF8]/30 bg-[rgba(6,13,31,0.9)] p-4 shadow-[0_24px_60px_-14px_rgba(2,8,24,0.95)] backdrop-blur-2xl">
             <div className="flex items-center justify-between border-b border-[#38BDF8]/20 pb-2">
               <span className="font-mono text-[10px] tracking-[0.08em] text-[#7DD3FC]">
-                {TIMELINE_ARC_MARKERS[focusedMilestone.arcIndex]} {'//'} {focusedMilestone.category}
+                {focusedMilestone.dateLabel === 'Undated'
+                  ? 'UNDATED'
+                  : TIMELINE_ARC_MARKERS[focusedMilestone.arcIndex]}{' '}
+                {'//'} {focusedMilestone.category}
               </span>
               <div className="flex items-center gap-1">
                 <button

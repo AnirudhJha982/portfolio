@@ -10,7 +10,6 @@ import {
   MILESTONES,
   PROJECTS,
   TECHNOLOGIES,
-  TIMELINE_ARC_MARKERS,
 } from '@/data/portfolio';
 import { useDeviceProfile } from '@/hooks/useDeviceProfile';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
@@ -209,19 +208,15 @@ export default function PortfolioExperience() {
           setSelectedArcIndex(null);
         }
 
-        const nextEpoch = Math.min(
-          TIMELINE_ARC_MARKERS.length - 1,
-          Math.max(0, Math.round(progress.timeline * (TIMELINE_ARC_MARKERS.length - 1)))
-        );
-        if (prevTimelineEpochRef.current !== nextEpoch) {
-          prevTimelineEpochRef.current = nextEpoch;
+        const list = filteredMilestonesRef.current;
+        const nextTimelineIdx =
+          list.length > 1
+            ? Math.min(list.length - 1, Math.max(0, Math.round(progress.timeline * (list.length - 1))))
+            : 0;
+        if (prevTimelineEpochRef.current !== nextTimelineIdx) {
+          prevTimelineEpochRef.current = nextTimelineIdx;
           if (!epochOverrideRef.current.active) {
-            const matchIdx = filteredMilestonesRef.current.findIndex(
-              (m) => m.arcIndex === nextEpoch
-            );
-            if (matchIdx >= 0) {
-              setActiveMilestoneIndex(matchIdx);
-            }
+            setActiveMilestoneIndex(nextTimelineIdx);
           }
         }
 
@@ -295,7 +290,7 @@ export default function PortfolioExperience() {
     const nextList =
       cat === 'ALL' ? MILESTONES : MILESTONES.filter((m) => m.category === cat);
     epochOverrideRef.current = {
-      active: cat !== 'ALL',
+      active: true,
       atProgress: sceneProgressRef.current.timeline,
     };
     setTimelineFilter(cat);

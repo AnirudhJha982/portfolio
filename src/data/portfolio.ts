@@ -96,18 +96,19 @@ export const ALL_SECTION_IDS = [
  * Chronological epochs matching the Giant Golden Clock sweep.
  */
 export const TIMELINE_ARC_MARKERS = [
-  '2023',
-  '2025',
+  'ACTIVE',
   '2025–29',
   'MAY 26',
   '2026',
-  'ACTIVE',
+  '2025',
+  '2023',
 ] as const;
 
 export const TIMELINE_FILTERS: { id: TimelineCategory; label: string }[] = [
   { id: 'ALL', label: 'ALL' },
   { id: 'EDUCATION', label: 'EDUCATION' },
   { id: 'CERTIFICATIONS', label: 'CERTIFICATIONS' },
+  { id: 'HACKATHONS', label: 'HACKATHONS' },
   { id: 'LEADERSHIP', label: 'LEADERSHIP' },
   { id: 'INVOLVEMENT', label: 'INVOLVEMENT' },
 ];
@@ -303,6 +304,14 @@ export const EDUCATION_LIST: EducationItem[] = [
 
 export const CERTIFICATIONS_LIST: CertificationItem[] = [
   {
+    id: 'udemy-soft-skills',
+    title: 'The 11 Essential Career Soft Skills — Udemy',
+    issuer: 'Udemy',
+    meta: 'Duration: 40 Hours · May 2026',
+    verificationUrl:
+      'https://www.udemy.com/certificate/UC-b5b45601-d522-46eb-8160-063d5a3b1a91/',
+  },
+  {
     id: 'techzephyr-4',
     title: 'Web Hackathon — Techzephyr 4.0',
     issuer: 'Techzephyr 4.0',
@@ -322,14 +331,6 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     issuer: 'Tata Group · Unstop',
     verificationUrl:
       'https://unstop.com/certificate-preview/175a3e7f-9f76-4a5d-8f61-affad387d4ee',
-  },
-  {
-    id: 'udemy-soft-skills',
-    title: 'The 11 Essential Career Soft Skills — Udemy',
-    issuer: 'Udemy',
-    meta: 'Duration: 40 Hours · May 2026',
-    verificationUrl:
-      'https://www.udemy.com/certificate/UC-b5b45601-d522-46eb-8160-063d5a3b1a91/',
   },
   {
     id: 'gdg-java-jumpstart',
@@ -355,15 +356,6 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
 
 export const INVOLVEMENT_LIST: InvolvementItem[] = [
   {
-    id: 'ecell-iit-bombay',
-    organization: 'Entrepreneurship Cell, IIT Bombay',
-    role: 'Campus Ambassador — E-Cell, IIT Bombay',
-    categoryLabel: 'Leadership / Campus Ambassador',
-    bullets: [
-      'Represented and promoted E-Cell IIT Bombay initiatives through campus outreach, communication and student engagement activities.',
-    ],
-  },
-  {
     id: 'csi-hit',
     organization: 'Computer Society of India (CSI), HIT',
     role: 'Web Developer — Web Development Team',
@@ -383,20 +375,31 @@ export const INVOLVEMENT_LIST: InvolvementItem[] = [
       'Supported educational and social development initiatives.',
     ],
   },
+  {
+    id: 'ecell-iit-bombay',
+    organization: 'Entrepreneurship Cell, IIT Bombay',
+    role: 'Campus Ambassador — E-Cell, IIT Bombay',
+    categoryLabel: 'Leadership / Campus Ambassador',
+    bullets: [
+      'Represented and promoted E-Cell IIT Bombay initiatives through campus outreach, communication and student engagement activities.',
+    ],
+  },
 ];
 
 /**
- * Interactive timeline milestones across Education, Certifications & Involvement.
+ * Interactive timeline milestones organized in mandatory category sequence:
+ * EDUCATION -> CERTIFICATIONS -> HACKATHONS -> LEADERSHIP -> INVOLVEMENT,
+ * with reverse chronological ordering inside each category.
  */
 export const MILESTONES: Milestone[] = [
-  // EDUCATION (3)
+  // 1. EDUCATION
   {
     id: 'hit-btech-cse',
     title: 'Haldia Institute of Technology',
     subtitle: 'B.Tech — Computer Science and Engineering',
     category: 'EDUCATION',
     dateLabel: '2025–2029',
-    arcIndex: 2,
+    arcIndex: 1,
     locationOrIssuer: 'Undergraduate Student · Haldia, West Bengal',
     summary:
       'Current Status: Undergraduate Student · Pursuing B.Tech — Computer Science and Engineering (2025–2029).',
@@ -413,7 +416,7 @@ export const MILESTONES: Milestone[] = [
     subtitle: 'Class XII — 72%',
     category: 'EDUCATION',
     dateLabel: '2025',
-    arcIndex: 1,
+    arcIndex: 4,
     locationOrIssuer: 'Samastipur',
     summary: 'Completed Senior Secondary (Class XII) education in 2025 with 72%.',
     highlights: ['Year: 2025', 'Result: Class XII — 72%'],
@@ -424,67 +427,20 @@ export const MILESTONES: Milestone[] = [
     subtitle: 'Class X — 90.6%',
     category: 'EDUCATION',
     dateLabel: '2023',
-    arcIndex: 0,
+    arcIndex: 5,
     locationOrIssuer: 'Samastipur',
     summary: 'Completed Secondary (Class X) education in 2023 with 90.6%.',
     highlights: ['Year: 2023', 'Result: Class X — 90.6%'],
   },
 
-  // CERTIFICATIONS (6)
-  {
-    id: 'techzephyr-4',
-    title: 'Web Hackathon — Techzephyr 4.0',
-    subtitle: 'Certificate of Merit',
-    category: 'CERTIFICATIONS',
-    dateLabel: '2026',
-    arcIndex: 4,
-    locationOrIssuer: 'Techzephyr 4.0',
-    summary: 'Awarded Certificate of Merit at the Techzephyr 4.0 Web Hackathon.',
-    highlights: [
-      'Achievement: Certificate of Merit',
-      'Verified digital credential at techzephyr.org',
-    ],
-    verificationId: 'TZ4-WEB-3CA60F1F',
-    certificateUrl: 'https://www.techzephyr.org/verify/TZ4-WEB-3CA60F1F',
-    certificateLabel: 'Verify Certificate',
-  },
-  {
-    id: 'adobe-university-hackathon',
-    title: 'Adobe University Hackathon — Adobe',
-    subtitle: 'Verified Hackathon Credential',
-    category: 'CERTIFICATIONS',
-    dateLabel: '2026',
-    arcIndex: 4,
-    locationOrIssuer: 'Adobe · Unstop',
-    summary:
-      'Participated in the Adobe University Hackathon with verified Unstop credential.',
-    highlights: ['Adobe University Hackathon', 'Verified certificate on Unstop'],
-    certificateUrl:
-      'https://unstop.com/certificate-preview/ab623a26-0072-4acb-890d-7afbe57d88e5',
-    certificateLabel: 'Verify Unstop Certificate',
-  },
-  {
-    id: 'tata-imagination-2026',
-    title: 'Tata Imagination Challenge 2026 — Tata Group',
-    subtitle: 'Verified Challenge Credential',
-    category: 'CERTIFICATIONS',
-    dateLabel: '2026',
-    arcIndex: 4,
-    locationOrIssuer: 'Tata Group · Unstop',
-    summary:
-      'Participated in Tata Imagination Challenge 2026 hosted by Tata Group on Unstop.',
-    highlights: ['Tata Group Innovation Challenge', 'Verified certificate on Unstop'],
-    certificateUrl:
-      'https://unstop.com/certificate-preview/175a3e7f-9f76-4a5d-8f61-affad387d4ee',
-    certificateLabel: 'Verify Unstop Certificate',
-  },
+  // 2. CERTIFICATIONS (newest -> oldest -> undated)
   {
     id: 'udemy-soft-skills',
     title: 'The 11 Essential Career Soft Skills — Udemy',
     subtitle: 'Duration: 40 Hours · May 2026',
     category: 'CERTIFICATIONS',
     dateLabel: 'May 2026',
-    arcIndex: 3,
+    arcIndex: 2,
     locationOrIssuer: 'Udemy',
     summary:
       'Completed the 40-hour Udemy certification program covering essential career and professional communication skills.',
@@ -500,7 +456,7 @@ export const MILESTONES: Milestone[] = [
     subtitle: 'Developer Workshop',
     category: 'CERTIFICATIONS',
     dateLabel: '2026',
-    arcIndex: 4,
+    arcIndex: 3,
     locationOrIssuer: 'GDG On Campus',
     summary: 'Completed Java Jumpstart technical sessions organized by GDG On Campus.',
     highlights: ['Java fundamentals & object-oriented programming', 'GDG On Campus'],
@@ -511,7 +467,7 @@ export const MILESTONES: Milestone[] = [
     subtitle: 'Developer Workshop',
     category: 'CERTIFICATIONS',
     dateLabel: '2026',
-    arcIndex: 4,
+    arcIndex: 3,
     locationOrIssuer: 'GDG On Campus',
     summary:
       'Completed App Development 2.0 technical sessions organized by GDG On Campus.',
@@ -522,8 +478,8 @@ export const MILESTONES: Milestone[] = [
     title: 'GIT-INIT 4.0 — Data Science Club HIT',
     subtitle: 'Certificate of Participation',
     category: 'CERTIFICATIONS',
-    dateLabel: 'GIT-INIT 4.0',
-    arcIndex: 4,
+    dateLabel: 'Undated',
+    arcIndex: 3,
     locationOrIssuer: 'Data Science Club, Haldia Institute of Technology (DSCH)',
     summary:
       'Certificate of Participation issued to Anirudh Jha for participating in GIT-INIT 4.0 organized by Data Science Club, Haldia Institute of Technology (DSCH).',
@@ -538,29 +494,80 @@ export const MILESTONES: Milestone[] = [
     certificateLabel: 'Verify Certificate',
   },
 
-  // LEADERSHIP & COMMUNITY INVOLVEMENT (3)
+  // 3. HACKATHONS (newest -> oldest)
   {
-    id: 'ecell-iit-bombay',
-    title: 'Campus Ambassador — E-Cell, IIT Bombay',
-    subtitle: 'Leadership / Campus Ambassador',
-    category: 'LEADERSHIP',
-    dateLabel: 'Campus Ambassador',
-    arcIndex: 5,
-    locationOrIssuer: 'Entrepreneurship Cell, IIT Bombay',
+    id: 'sih-2026',
+    title: 'Smart India Hackathon (SIH) 2026',
+    subtitle: 'College-Level Qualified',
+    category: 'HACKATHONS',
+    dateLabel: '2026',
+    arcIndex: 3,
+    locationOrIssuer: 'Smart India Hackathon — Ministry of Education, Government of India',
     summary:
-      'Represented and promoted E-Cell IIT Bombay initiatives through campus outreach, communication and student engagement activities.',
+      'Qualified for the college-level round of Smart India Hackathon 2026 after presenting our project during the internal institutional selection process.',
     highlights: [
-      'Organization: Entrepreneurship Cell, IIT Bombay',
-      'Represented and promoted E-Cell IIT Bombay initiatives through campus outreach, communication and student engagement activities.',
+      'Achievement: College-Level Qualified',
+      'Year: 2026',
+      'Organization: Smart India Hackathon — Ministry of Education, Government of India',
+      'Qualified for the college-level round after presenting our project during the internal institutional selection process.',
     ],
   },
+  {
+    id: 'techzephyr-4',
+    title: 'Web Hackathon — Techzephyr 4.0',
+    subtitle: 'Certificate of Merit',
+    category: 'HACKATHONS',
+    dateLabel: '2026',
+    arcIndex: 3,
+    locationOrIssuer: 'Techzephyr 4.0',
+    summary: 'Awarded Certificate of Merit at the Techzephyr 4.0 Web Hackathon.',
+    highlights: [
+      'Achievement: Certificate of Merit',
+      'Verified digital credential at techzephyr.org',
+    ],
+    verificationId: 'TZ4-WEB-3CA60F1F',
+    certificateUrl: 'https://www.techzephyr.org/verify/TZ4-WEB-3CA60F1F',
+    certificateLabel: 'Verify Certificate',
+  },
+  {
+    id: 'adobe-university-hackathon',
+    title: 'Adobe University Hackathon — Adobe',
+    subtitle: 'Verified Hackathon Credential',
+    category: 'HACKATHONS',
+    dateLabel: '2026',
+    arcIndex: 3,
+    locationOrIssuer: 'Adobe · Unstop',
+    summary:
+      'Participated in the Adobe University Hackathon with verified Unstop credential.',
+    highlights: ['Adobe University Hackathon', 'Verified certificate on Unstop'],
+    certificateUrl:
+      'https://unstop.com/certificate-preview/ab623a26-0072-4acb-890d-7afbe57d88e5',
+    certificateLabel: 'Verify Unstop Certificate',
+  },
+  {
+    id: 'tata-imagination-2026',
+    title: 'Tata Imagination Challenge 2026 — Tata Group',
+    subtitle: 'Verified Challenge Credential',
+    category: 'HACKATHONS',
+    dateLabel: '2026',
+    arcIndex: 3,
+    locationOrIssuer: 'Tata Group · Unstop',
+    summary:
+      'Participated in Tata Imagination Challenge 2026 hosted by Tata Group on Unstop.',
+    highlights: ['Tata Group Innovation Challenge', 'Verified certificate on Unstop'],
+    certificateUrl:
+      'https://unstop.com/certificate-preview/175a3e7f-9f76-4a5d-8f61-affad387d4ee',
+    certificateLabel: 'Verify Unstop Certificate',
+  },
+
+  // 4. LEADERSHIP (active/newest -> undated)
   {
     id: 'csi-hit',
     title: 'Computer Society of India (CSI), HIT',
     subtitle: 'Web Developer — Web Development Team',
-    category: 'INVOLVEMENT',
+    category: 'LEADERSHIP',
     dateLabel: 'Active',
-    arcIndex: 5,
+    arcIndex: 0,
     locationOrIssuer: 'Haldia, West Bengal',
     summary:
       'Contributing as a Web Developer on the CSI HIT Web Development Team to build responsive web projects and interfaces.',
@@ -570,12 +577,29 @@ export const MILESTONES: Milestone[] = [
     ],
   },
   {
+    id: 'ecell-iit-bombay',
+    title: 'Campus Ambassador — E-Cell, IIT Bombay',
+    subtitle: 'Leadership / Campus Ambassador',
+    category: 'LEADERSHIP',
+    dateLabel: 'Undated',
+    arcIndex: 0,
+    locationOrIssuer: 'Entrepreneurship Cell, IIT Bombay',
+    summary:
+      'Represented and promoted E-Cell IIT Bombay initiatives through campus outreach, communication and student engagement activities.',
+    highlights: [
+      'Organization: Entrepreneurship Cell, IIT Bombay',
+      'Represented and promoted E-Cell IIT Bombay initiatives through campus outreach, communication and student engagement activities.',
+    ],
+  },
+
+  // 5. INVOLVEMENT (active/newest -> oldest)
+  {
     id: 'eklavya-ngo',
     title: 'Eklavya — NGO',
     subtitle: 'Volunteer',
     category: 'INVOLVEMENT',
     dateLabel: 'Active',
-    arcIndex: 5,
+    arcIndex: 0,
     locationOrIssuer: 'Haldia, West Bengal',
     summary:
       'Volunteering with Eklavya NGO in Haldia to teach and mentor students from underprivileged communities.',
