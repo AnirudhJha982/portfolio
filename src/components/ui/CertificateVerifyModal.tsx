@@ -113,7 +113,7 @@ export default function CertificateVerifyModal({
               href={milestone.certificateUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-4 py-2.5 font-mono text-xs font-semibold tracking-[0.16em] text-[#040814] transition-colors hover:bg-[#BAE6FD]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-4 py-2.5 font-mono text-xs font-semibold tracking-[0.16em] text-[#040814] hover:bg-[#BAE6FD]"
             >
               <span>{milestone.certificateLabel ?? 'OPEN VERIFIED CERTIFICATE'}</span>
               <ExternalLink className="h-4 w-4" />

@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     'JOURNIX',
     'Railway Information System',
     'Next.js Portfolio',
-    'Three.js 3D Portfolio',
+    'Full-Stack Developer Portfolio',
   ],
   authors: [{ name: PROFILE.brandName, url: CONTACT_INFO.githubUrl }],
   creator: PROFILE.brandName,

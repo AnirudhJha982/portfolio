@@ -89,7 +89,7 @@ export default function ProjectDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close project dossier"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#38BDF8]/25 bg-[#040814] text-[#CBD5E1] transition-colors hover:border-[#38BDF8] hover:text-[#F8FAFC]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#38BDF8]/25 bg-[#040814] text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -139,7 +139,7 @@ export default function ProjectDetailModal({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8] px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#040814] transition-colors hover:bg-[#BAE6FD]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8] px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#040814] hover:bg-[#BAE6FD]"
               >
                 <span>LIVE DEMO</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -150,7 +150,7 @@ export default function ProjectDetailModal({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#040814] px-4 py-2 font-mono text-[11px] tracking-[0.14em] text-[#F8FAFC] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#040814] px-4 py-2 font-mono text-[11px] tracking-[0.14em] text-[#F8FAFC] hover:border-[#38BDF8] hover:text-[#38BDF8]"
               >
                 <LogoMark src="/logos/github.svg" alt="" needsLightTreatment className="h-3.5 w-3.5" />
                 <span>GITHUB</span>

@@ -58,7 +58,7 @@ const SKILL_GROUPS: TechCategory[] = [
 
 /**
  * Clean, scannable, ATS-friendly Classic / Recruiter layout containing Anirudh Rishi's
- * complete verified profile, skills, 4 projects, education, 6 certifications, and involvement.
+ * complete verified profile, skills, 6 projects with real screenshots, education, certifications, and involvement.
  */
 export default function RecruiterView({
   onSwitchTo3D,
@@ -67,9 +67,6 @@ export default function RecruiterView({
   onSelectMilestone,
 }: RecruiterViewProps) {
   const [techFilter, setTechFilter] = useState<'ALL' | TechCategory>('ALL');
-  const [expandedProjectId, setExpandedProjectId] = useState<string | null>(
-    PROJECTS[0]?.id ?? null
-  );
 
   const visibleGroups = useMemo(() => {
     if (techFilter === 'ALL') return SKILL_GROUPS;
@@ -107,7 +104,7 @@ export default function RecruiterView({
               <div className="flex flex-wrap gap-2.5 pt-2">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8] px-4 py-2 font-mono text-xs font-semibold tracking-[0.08em] text-[#040814] transition-colors hover:bg-[#BAE6FD]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8] px-4 py-2 font-mono text-xs font-semibold tracking-[0.08em] text-[#040814] hover:bg-[#BAE6FD]"
                 >
                   <span>EXPLORE {PROJECTS.length} PROJECTS</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -116,7 +113,7 @@ export default function RecruiterView({
                   href={CONTACT_INFO.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#040814]/85 px-4 py-2 font-mono text-xs tracking-[0.08em] text-[#F8FAFC] transition-colors hover:border-[#38BDF8]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#040814]/85 px-4 py-2 font-mono text-xs tracking-[0.08em] text-[#F8FAFC] hover:border-[#38BDF8]"
                 >
                   <LogoMark src="/logos/github.svg" alt="" needsLightTreatment className="h-3.5 w-3.5" />
                   <span>GITHUB</span>
@@ -125,7 +122,7 @@ export default function RecruiterView({
                   href={CONTACT_INFO.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#040814]/85 px-4 py-2 font-mono text-xs tracking-[0.08em] text-[#F8FAFC] transition-colors hover:border-[#38BDF8]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#040814]/85 px-4 py-2 font-mono text-xs tracking-[0.08em] text-[#F8FAFC] hover:border-[#38BDF8]"
                 >
                   <LogoMark src="/logos/linkedin.svg" alt="" className="h-3.5 w-3.5" />
                   <span>LINKEDIN</span>
@@ -133,9 +130,9 @@ export default function RecruiterView({
                 <button
                   type="button"
                   onClick={onSwitchTo3D}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#7DD3FC]/40 bg-[#38BDF8]/12 px-4 py-2 font-mono text-xs tracking-[0.08em] text-[#BAE6FD] transition-colors hover:bg-[#38BDF8]/22"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#7DD3FC]/40 bg-[#38BDF8]/12 px-4 py-2 font-mono text-xs tracking-[0.08em] text-[#BAE6FD] hover:bg-[#38BDF8]/22"
                 >
-                  <span>LAUNCH 3D CHRONOSPHERE</span>
+                  <span>STANDARD VIEW</span>
                 </button>
               </div>
             </div>
@@ -220,9 +217,9 @@ export default function RecruiterView({
                     key={tab}
                     type="button"
                     onClick={() => setTechFilter(tab)}
-                    className={`rounded-full px-3 py-1 font-mono text-[10px] tracking-[0.08em] transition-colors ${active
-                        ? 'bg-[#38BDF8] font-semibold text-[#040814]'
-                        : 'border border-[#38BDF8]/20 bg-[#040814]/80 text-[#CBD5E1] hover:text-[#F8FAFC]'
+                    className={`rounded-full px-3 py-1 font-mono text-[10px] tracking-[0.08em] ${active
+                      ? 'bg-[#38BDF8] font-semibold text-[#040814]'
+                      : 'border border-[#38BDF8]/20 bg-[#040814]/80 text-[#CBD5E1] hover:text-[#F8FAFC]'
                       }`}
                   >
                     {tab}
@@ -249,7 +246,7 @@ export default function RecruiterView({
                         key={tech.id}
                         type="button"
                         onClick={() => onSelectTech(tech)}
-                        className="inline-flex items-center gap-2 rounded-xl border border-[#38BDF8]/25 bg-[#040814]/90 px-3 py-1.5 text-left text-xs font-medium text-[#F8FAFC] transition-colors hover:border-[#38BDF8]"
+                        className="inline-flex items-center gap-2 rounded-xl border border-[#38BDF8]/25 bg-[#040814]/90 px-3 py-1.5 text-left text-xs font-medium text-[#F8FAFC] hover:border-[#38BDF8]"
                       >
                         <LogoMark
                           src={tech.logoPath}
@@ -279,33 +276,29 @@ export default function RecruiterView({
               </h2>
             </div>
             <p className="font-mono text-xs text-[#CBD5E1]">
-              Click any project card to expand features or inspect full details
+              Click any project card to open full specifications, features, and links
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {PROJECTS.map((project: Project, idx: number) => {
-              const expanded = expandedProjectId === project.id;
-              return (
-                <article
-                  key={project.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#38BDF8]/25 bg-[rgba(6,13,31,0.9)] shadow-[0_20px_48px_rgba(2,8,24,0.8)] backdrop-blur-md transition-colors hover:border-[#38BDF8]/55"
-                >
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedProjectId((prev) =>
-                          prev === project.id ? null : project.id
-                        )
-                      }
-                      className="w-full text-left"
-                    >
-                      <ProjectPreviewArt
-                        project={project}
-                        className="border-b border-[#38BDF8]/20"
-                      />
-                      <div className="p-5 pb-3">
+            {PROJECTS.map((project: Project, idx: number) => (
+              <article
+                key={project.id}
+                className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#38BDF8]/25 bg-[rgba(6,13,31,0.9)] shadow-[0_20px_48px_rgba(2,8,24,0.8)] backdrop-blur-md hover:border-[#38BDF8]/60"
+              >
+                <div className="flex flex-1 flex-col">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(idx)}
+                    aria-label={`Inspect details for ${project.title}`}
+                    className="group flex flex-1 flex-col text-left"
+                  >
+                    <ProjectPreviewArt
+                      project={project}
+                      className="rounded-none border-0 border-b border-[#38BDF8]/20"
+                    />
+                    <div className="flex flex-1 flex-col justify-between space-y-3 p-5">
+                      <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           {project.category && (
                             <span className="font-mono text-[10px] tracking-[0.1em] text-[#38BDF8]">
@@ -318,83 +311,65 @@ export default function RecruiterView({
                             </span>
                           )}
                         </div>
-                        <h3 className="mt-1 font-sans text-xl font-bold text-[#F8FAFC]">
+                        <h3 className="mt-1.5 font-sans text-xl font-bold text-[#F8FAFC] group-hover:text-[#7DD3FC]">
                           {project.title}
                         </h3>
-                        <p className="mt-1 font-mono text-xs text-[#7DD3FC]">
-                          {project.tagline}
-                        </p>
-                      </div>
-                    </button>
-
-                    {expanded && (
-                      <div className="space-y-3 px-5 pb-4">
-                        <p className="text-sm leading-relaxed text-[#E2E8F0]">
+                        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#E2E8F0]">
                           {project.description}
                         </p>
-                        <ul className="space-y-1.5">
-                          {project.features.map((feat) => (
-                            <li
-                              key={feat}
-                              className="flex items-center gap-2 text-xs text-[#CBD5E1]"
-                            >
-                              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38BDF8]" />
-                              <span>{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {project.stack.map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-full border border-[#38BDF8]/25 bg-[#040814] px-2.5 py-0.5 font-mono text-[10.5px] text-[#CBD5E1]"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
                       </div>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {project.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-[#38BDF8]/25 bg-[#040814] px-2.5 py-0.5 font-mono text-[10.5px] text-[#CBD5E1]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#38BDF8]/15 px-5 py-3.5">
+                  <div className="flex flex-wrap gap-2">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#38BDF8] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.08em] text-[#040814] hover:bg-[#BAE6FD]"
+                      >
+                        <span>LIVE DEMO</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/30 bg-[#040814] px-3.5 py-1.5 font-mono text-[10.5px] tracking-[0.08em] text-[#F8FAFC] hover:border-[#38BDF8]"
+                      >
+                        <LogoMark src="/logos/github.svg" alt="" needsLightTreatment className="h-3 w-3" />
+                        <span>GITHUB</span>
+                      </a>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#38BDF8]/15 px-5 py-3.5">
-                    <div className="flex flex-wrap gap-2">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full bg-[#38BDF8] px-3.5 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.08em] text-[#040814] transition-colors hover:bg-[#BAE6FD]"
-                        >
-                          <span>LIVE DEMO</span>
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      )}
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/30 bg-[#040814] px-3.5 py-1.5 font-mono text-[10.5px] tracking-[0.08em] text-[#F8FAFC] transition-colors hover:border-[#38BDF8]"
-                        >
-                          <LogoMark src="/logos/github.svg" alt="" needsLightTreatment className="h-3 w-3" />
-                          <span>GITHUB</span>
-                        </a>
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(idx)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/12 px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.08em] text-[#BAE6FD] hover:bg-[#38BDF8]/22"
-                    >
-                      <Layers className="h-3 w-3" />
-                      <span>{expanded ? 'FULL DOSSIER' : 'EXPAND'}</span>
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(idx)}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/12 px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.08em] text-[#BAE6FD] hover:bg-[#38BDF8]/22"
+                  >
+                    <Layers className="h-3 w-3" />
+                    <span>DETAILS</span>
+                  </button>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -464,7 +439,7 @@ export default function RecruiterView({
                         href={cert.verificationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#040814] transition-colors hover:bg-[#BAE6FD]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#040814] hover:bg-[#BAE6FD]"
                       >
                         <span>VERIFY CERTIFICATE</span>
                         <ExternalLink className="h-3 w-3" />
@@ -560,7 +535,7 @@ export default function RecruiterView({
                   href={item.href}
                   target={item.external ? '_blank' : undefined}
                   rel={item.external ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[#040814]/90 px-4 py-2 font-mono text-xs text-[#F8FAFC] transition-colors hover:border-[#38BDF8] hover:text-[#7DD3FC]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[#040814]/90 px-4 py-2 font-mono text-xs text-[#F8FAFC] hover:border-[#38BDF8] hover:text-[#7DD3FC]"
                 >
                   {item.id === 'email' ? (
                     <Mail className="h-3.5 w-3.5 text-[#38BDF8]" />

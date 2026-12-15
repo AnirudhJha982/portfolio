@@ -1,9 +1,7 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, RotateCcw } from 'lucide-react';
+import React from 'react';
 import { ABOUT_CONTENT, PROFILE } from '@/data/portfolio';
-import { useDeviceProfile } from '@/hooks/useDeviceProfile';
 
 const WHO_I_AM = `${ABOUT_CONTENT.paragraphs[0]} ${ABOUT_CONTENT.paragraphs[1]}`;
 const WHAT_I_DO = `${ABOUT_CONTENT.paragraphs[2]} ${ABOUT_CONTENT.paragraphs[3]}`;
@@ -27,142 +25,24 @@ const CORE_SKILLS = [
   'Vercel',
 ] as const;
 
-const TOTAL_CHARS = WHO_I_AM.length + WHAT_I_DO.length;
-
 /**
- * About / Chronosphere Core HUD Overlay:
- * - Heading: ABOUT ME — THE BUILDER BEHIND THE CODE
- * - Auto-types Anirudh Rishi's authentic bio & core stack upon entering the viewport
- * - Provides Replay and Quick Read toggles so visitors can watch typing or scan immediately
+ * Static 2D About Section displaying full bio immediately without animations.
  */
 export default function PortraitSpotlightSection() {
-  const profile = useDeviceProfile();
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const [inView, setInView] = useState(false);
-  const [quickRead, setQuickRead] = useState(false);
-  const [typedCount, setTypedCount] = useState(0);
-  const [replayNonce, setReplayNonce] = useState(0);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setInView(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setInView(true);
-          }
-        }
-      },
-      { threshold: 0.16 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const showFull = quickRead || (profile.prefersReducedMotion && replayNonce === 0);
-
-  useEffect(() => {
-    if (!inView || showFull) return;
-
-    let rafId = 0;
-    let startTs = 0;
-    const charsPerSec = 95;
-
-    const step = (ts: number) => {
-      if (!startTs) startTs = ts;
-      const elapsedSec = (ts - startTs) / 1000;
-      const next = Math.min(TOTAL_CHARS, Math.floor(elapsedSec * charsPerSec));
-      setTypedCount((prev) => (prev === next ? prev : next));
-      if (next < TOTAL_CHARS) {
-        rafId = window.requestAnimationFrame(step);
-      }
-    };
-
-    rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [inView, showFull, replayNonce]);
-
-  const effectiveChars = showFull ? TOTAL_CHARS : typedCount;
-  const typedWho = useMemo(
-    () => WHO_I_AM.slice(0, Math.min(WHO_I_AM.length, effectiveChars)),
-    [effectiveChars]
-  );
-  const typedWhat = useMemo(() => {
-    const rem = Math.max(0, effectiveChars - WHO_I_AM.length);
-    return WHAT_I_DO.slice(0, Math.min(WHAT_I_DO.length, rem));
-  }, [effectiveChars]);
-
-  const typingWho = !showFull && inView && effectiveChars < WHO_I_AM.length;
-  const typingWhat =
-    !showFull &&
-    inView &&
-    effectiveChars >= WHO_I_AM.length &&
-    effectiveChars < TOTAL_CHARS;
-  const isComplete = showFull || effectiveChars >= TOTAL_CHARS;
-
-  const handleReplay = () => {
-    setQuickRead(false);
-    setTypedCount(0);
-    setInView(true);
-    setReplayNonce((n) => n + 1);
-  };
-
-  const handleToggleQuickRead = () => {
-    if (quickRead) {
-      setQuickRead(false);
-      setTypedCount(0);
-      setReplayNonce((n) => n + 1);
-    } else {
-      setQuickRead(true);
-    }
-  };
-
   return (
     <section
       id="about"
-      ref={sectionRef}
       aria-label="About — Anirudh Rishi"
-      className="relative min-h-[185svh] w-full"
+      className="relative w-full py-14 sm:py-20"
     >
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
-        <div className="pointer-events-none relative z-20 mx-auto flex h-full max-w-[1440px] flex-col justify-center px-4 pb-6 pt-20 sm:px-8 sm:pt-24">
-          {/* High-Contrast Dark-Navy Glass About Card */}
-          <aside className="pointer-events-auto max-h-[82svh] w-full max-w-[500px] space-y-4 overflow-y-auto rounded-3xl border border-[#38BDF8]/30 bg-[rgba(6,13,31,0.92)] p-5 shadow-[0_24px_64px_rgba(2,8,24,0.92)] backdrop-blur-xl sm:p-6">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+          {/* Left: Static Dark-Navy Glass About Card */}
+          <aside className="flex flex-col justify-between space-y-4 rounded-3xl border border-[#38BDF8]/30 bg-[rgba(6,13,31,0.92)] p-5 shadow-[0_24px_64px_rgba(2,8,24,0.92)] backdrop-blur-xl sm:p-7 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#38BDF8]/20 pb-3">
               <span className="font-mono text-[10px] tracking-[0.14em] text-[#7DD3FC]">
                 ABOUT · HALDIA INSTITUTE OF TECHNOLOGY
               </span>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={handleReplay}
-                  aria-label="Replay auto-typing bio"
-                  className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/30 bg-[#040814]/85 px-2.5 py-1 font-mono text-[9.5px] tracking-[0.06em] text-[#CBD5E1] transition-colors hover:border-[#38BDF8] hover:text-[#F8FAFC]"
-                >
-                  <RotateCcw className="h-3 w-3 text-[#38BDF8]" />
-                  <span>Replay</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleToggleQuickRead}
-                  aria-pressed={quickRead}
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[9.5px] tracking-[0.06em] transition-colors ${
-                    quickRead
-                      ? 'border-[#BAE6FD]/75 bg-[#38BDF8] font-semibold text-[#040814]'
-                      : 'border-[#38BDF8]/30 bg-[#040814]/85 text-[#BAE6FD] hover:border-[#38BDF8]'
-                  }`}
-                >
-                  <BookOpen className="h-3 w-3" />
-                  <span>{quickRead ? 'Auto-Type' : 'Quick Read'}</span>
-                </button>
-              </div>
             </div>
 
             <div>
@@ -171,49 +51,27 @@ export default function PortraitSpotlightSection() {
               </h2>
             </div>
 
-            {/* Auto-Typed Structured Bio Sections */}
             <div className="space-y-3 border-l-2 border-[#38BDF8]/70 pl-3.5">
               <div>
                 <p className="font-mono text-[9.5px] tracking-[0.16em] text-[#7DD3FC]">
                   01 // WHO I AM
                 </p>
-                <p className="mt-1 min-h-[2.6rem] text-[13px] leading-relaxed text-[#F8FAFC]">
-                  {typedWho}
-                  {typingWho && (
-                    <span
-                      aria-hidden="true"
-                      className="ml-0.5 inline-block h-3.5 w-[2px] animate-pulse bg-[#00d4ff] align-middle"
-                    />
-                  )}
-                </p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-[#F8FAFC]">{WHO_I_AM}</p>
               </div>
 
               <div>
                 <p className="font-mono text-[9.5px] tracking-[0.16em] text-[#7DD3FC]">
                   02 // WHAT I BUILD
                 </p>
-                <p className="mt-1 min-h-[4.2rem] text-[13px] leading-relaxed text-[#E2E8F0]">
-                  {typedWhat}
-                  {typingWhat && (
-                    <span
-                      aria-hidden="true"
-                      className="ml-0.5 inline-block h-3.5 w-[2px] animate-pulse bg-[#00d4ff] align-middle"
-                    />
-                  )}
-                </p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-[#E2E8F0]">{WHAT_I_DO}</p>
               </div>
             </div>
 
-            {/* Core Stack Reveal */}
             <div className="border-t border-[#38BDF8]/20 pt-3">
               <p className="font-mono text-[9.5px] tracking-[0.16em] text-[#7DD3FC]">
                 03 // CORE TECHNOLOGIES
               </p>
-              <div
-                className={`mt-2 flex flex-wrap gap-1.5 transition-opacity duration-500 ${
-                  isComplete ? 'opacity-100' : 'opacity-45'
-                }`}
-              >
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {CORE_SKILLS.map((skill) => (
                   <span
                     key={skill}
@@ -225,13 +83,52 @@ export default function PortraitSpotlightSection() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#38BDF8]/15 pt-2.5 font-mono text-[10px] tracking-[0.14em] text-[#7DD3FC]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#38BDF8]/15 pt-2.5 font-mono text-[10px] tracking-[0.14em] text-[#7DD3FC]">
               <span>B.TECH CSE (2025–2029)</span>
               <span>
                 {PROFILE.brandName.toUpperCase()} · {PROFILE.location.toUpperCase()}
               </span>
             </div>
           </aside>
+
+          {/* Right: Static 2D Engineering Focus Summary Cards */}
+          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+            <div className="glass-obsidian flex-1 rounded-3xl p-5 sm:p-6">
+              <p className="font-mono text-[10px] tracking-[0.16em] text-[#7DD3FC]">
+                ENGINEERING FOCUS
+              </p>
+              <h3 className="mt-2 font-sans text-xl font-bold text-[#F8FAFC]">
+                {PROFILE.statement}
+              </h3>
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                {PROFILE.philosophy.map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-2xl border border-[#38BDF8]/20 bg-[#040814]/85 px-3.5 py-3"
+                  >
+                    <span className="font-mono text-[10.5px] font-semibold tracking-[0.1em] text-[#BAE6FD]">
+                      {item}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="glass-obsidian rounded-3xl p-5 sm:p-6">
+              <p className="font-mono text-[10px] tracking-[0.16em] text-[#7DD3FC]">
+                ACADEMIC PROFILE
+              </p>
+              <p className="mt-2 font-sans text-base font-bold text-[#F8FAFC]">
+                Haldia Institute of Technology
+              </p>
+              <p className="mt-0.5 text-sm text-[#CBD5E1]">
+                B.Tech — Computer Science and Engineering · 2025–2029
+              </p>
+              <p className="mt-2 font-mono text-[11px] text-[#38BDF8]">
+                Full-Stack Web Development · Optimization · REST APIs
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

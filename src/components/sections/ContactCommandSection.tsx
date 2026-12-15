@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ExternalLink, Mail, Send } from 'lucide-react';
-import { CONTACT_INFO, PROFILE } from '@/data/portfolio';
+import { ExternalLink, Mail, Phone, Send } from 'lucide-react';
+import { CONTACT_INFO, CONTACT_ITEMS, PROFILE } from '@/data/portfolio';
+import LogoMark from '@/components/shared/LogoMark';
 
 type SubmitState =
   | { status: 'idle' }
@@ -111,25 +112,62 @@ export default function ContactCommandSection() {
   return (
     <footer
       id="contact"
-      aria-label="Floating Contact Command Deck"
-      className="pointer-events-none relative z-20 min-h-[115svh] w-full"
+      aria-label="Contact Command Deck"
+      className="relative z-20 w-full pb-10 pt-14 sm:pb-12 sm:pt-20"
     >
-      <div className="pointer-events-none relative z-20 mx-auto flex min-h-[115svh] max-w-[1440px] flex-col justify-between px-4 pb-6 pt-24 sm:px-8">
-        {/* Asymmetric layout: left title + open space for 3D deck & side pose + right form */}
-        <div className="my-auto grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          {/* Left + Center: high-contrast navy glass header + open space for 3D deck & side pose */}
-          <div className="self-start lg:col-span-8">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-4 sm:px-8">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          {/* Left: Direct Channel Cards (replaces 3D command deck) */}
+          <div className="space-y-5 lg:col-span-7">
             <div className="inline-block rounded-2xl border border-[#38BDF8]/25 bg-[rgba(6,13,31,0.88)] px-5 py-3.5 shadow-[0_18px_45px_rgba(2,8,24,0.85)] backdrop-blur-xl">
               <p className="font-mono text-xs tracking-[0.08em] text-[#7DD3FC]">
-                FLOATING
-                <span className="block text-[#F8FAFC]">CONTACT COMMAND DECK</span>
+                CONTACT COMMAND DECK
+                <span className="block text-[#F8FAFC]">LET&apos;S BUILD SOMETHING TOGETHER</span>
               </p>
               <div className="mt-2 h-[2px] w-10 bg-[#38BDF8]" />
+            </div>
+
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {CONTACT_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  className="glass-obsidian group flex items-center justify-between gap-3 rounded-2xl p-4 hover:border-[#38BDF8]/65"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#38BDF8]/25 bg-[#040814]">
+                      {item.logoPath ? (
+                        <LogoMark
+                          src={item.logoPath}
+                          alt=""
+                          needsLightTreatment={item.id === 'github'}
+                          className="h-4 w-4"
+                        />
+                      ) : item.id === 'phone' ? (
+                        <Phone className="h-4 w-4 text-[#7DD3FC]" />
+                      ) : (
+                        <Mail className="h-4 w-4 text-[#38BDF8]" />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-mono text-[10px] tracking-[0.12em] text-[#7DD3FC]">
+                        {item.label}
+                      </p>
+                      <p className="truncate font-sans text-sm font-semibold text-[#F8FAFC] group-hover:text-[#BAE6FD]">
+                        {item.displayValue}
+                      </p>
+                    </div>
+                  </div>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]/70" />
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Right: Navy Glass Quick Signal Form */}
-          <div className="pointer-events-auto lg:col-span-4">
+          <div className="lg:col-span-5">
             <div className="glass-obsidian rounded-3xl p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between border-b border-[#38BDF8]/20 pb-3">
                 <div>
@@ -242,9 +280,8 @@ export default function ContactCommandSection() {
 
                 <button
                   type="submit"
-                  data-magnetic
                   disabled={submitState.status === 'loading'}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#7DD3FC]/80 bg-gradient-to-r from-[#0284C7] to-[#38BDF8] px-5 py-2.5 font-mono text-xs font-bold tracking-[0.08em] text-[#F8FAFC] shadow-[0_0_24px_rgba(56,189,248,0.38)] transition-all hover:brightness-110 disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#7DD3FC]/80 bg-[#0284C7] px-5 py-2.5 font-mono text-xs font-bold tracking-[0.08em] text-[#F8FAFC] hover:bg-[#38BDF8] hover:text-[#040814] disabled:opacity-60"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>{submitState.status === 'loading' ? 'SENDING...' : 'SEND SIGNAL'}</span>

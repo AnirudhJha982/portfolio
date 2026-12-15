@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import type { Project } from '@/types';
 
 interface ProjectPreviewArtProps {
@@ -14,59 +15,40 @@ export default function ProjectPreviewArt({
 }: ProjectPreviewArtProps) {
   return (
     <div
-      className={`relative aspect-[16/9] w-full overflow-hidden bg-[#040814] p-5 sm:p-6 flex flex-col justify-between ${className}`}
+      className={`relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#38BDF8]/20 bg-[#070D1C] p-2.5 sm:p-3 ${className}`}
     >
-      {/* Atmospheric grid & radial accent */}
+      {/* Subtle radial cyan ambient backlight behind portrait or widescreen captures */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-30"
+        className="pointer-events-none absolute inset-0 opacity-45"
         style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(56,189,248,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.12) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
+          background: `radial-gradient(circle at 50% 45%, ${project.accentColor}26, rgba(4, 8, 20, 0.92) 72%)`,
         }}
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 h-52 w-52 rounded-full blur-3xl opacity-30"
-        style={{ backgroundColor: project.accentColor }}
-      />
 
-      {/* Top HUD bar */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full border border-[#38BDF8]/35 bg-[#060D1F]/90 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#BAE6FD]">
-            PROJECT {project.indexLabel} · {(project.category ?? project.status).toUpperCase()}
-          </span>
-          {project.attribution && (
-            <span className="rounded-full border border-[#3ECF8E]/40 bg-[#3ECF8E]/12 px-2.5 py-0.5 font-mono text-[9.5px] tracking-[0.08em] text-[#3ECF8E]">
-              {project.attribution.toUpperCase()}
-            </span>
-          )}
+      {/* Real Homepage Screenshot with preserved aspect ratio (zero cropping/distortion) */}
+      <div className="relative z-10 h-full w-full overflow-hidden rounded-xl border border-[#38BDF8]/18 bg-[#040814]/85 p-1.5">
+        <div className="relative h-full w-full">
+          <Image
+            src={project.previewImage}
+            alt={`${project.title} homepage screenshot`}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="rounded-lg object-contain"
+          />
         </div>
-        <span className="h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]" />
       </div>
 
-      {/* Center Display Title */}
-      <div className="relative z-10 my-auto">
-        <p className="font-anton-display text-2xl leading-tight tracking-[0.03em] text-[#F8FAFC] sm:text-3xl">
-          {project.title}
-        </p>
-        <p className="mt-1.5 font-mono text-[11px] tracking-[0.06em] text-[#7DD3FC] line-clamp-1">
-          {project.tagline}
-        </p>
-      </div>
-
-      {/* Bottom Stack Strip */}
-      <div className="relative z-10 flex flex-wrap gap-1.5">
-        {project.stack.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-full border border-[#38BDF8]/25 bg-[#060D1F]/90 px-2.5 py-0.5 font-mono text-[10px] text-[#E2E8F0]"
-          >
-            {tech}
+      {/* Subtle index & attribution badges in top-left corner */}
+      <div className="pointer-events-none absolute left-4 top-4 z-20 flex flex-wrap items-center gap-1.5">
+        <span className="rounded-full border border-[#38BDF8]/40 bg-[#040814]/88 px-2.5 py-0.5 font-mono text-[9.5px] font-medium tracking-[0.12em] text-[#BAE6FD] backdrop-blur-md">
+          {project.indexLabel} · {(project.category ?? project.status).toUpperCase()}
+        </span>
+        {project.attribution && (
+          <span className="rounded-full border border-[#3ECF8E]/45 bg-[#040814]/88 px-2.5 py-0.5 font-mono text-[9.5px] font-medium tracking-[0.08em] text-[#3ECF8E] backdrop-blur-md">
+            {project.attribution.toUpperCase()}
           </span>
-        ))}
+        )}
       </div>
     </div>
   );

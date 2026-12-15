@@ -1,6 +1,3 @@
-export type DeviceTier = 'desktop' | 'tablet' | 'mobile';
-export type PerformanceTier = 'high' | 'medium' | 'low';
-
 export type TechCategory =
   | 'PROGRAMMING LANGUAGES'
   | 'FRONTEND'
@@ -21,8 +18,6 @@ export interface Technology {
   description: string;
   technicalContext: string;
   verifiedProjects: string[];
-  orbitLayer: 0 | 1 | 2;
-  orbitAngle: number;
 }
 
 export type TimelineCategory =
@@ -100,13 +95,13 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   accentColor: string;
+  previewImage: string;
   previewKind:
     | 'vetogrid'
     | 'mandi-marg'
     | 'journix'
     | 'railway-info'
     | 'ipl-ai-akinator'
-    | 'calculator'
     | 'access-route';
   highlights?: string[];
 }
@@ -127,33 +122,4 @@ export interface NavSection {
   id: 'hero' | 'universe' | 'timeline' | 'projects' | 'about' | 'contact';
   number: string;
   label: string;
-}
-
-export interface SceneProgress {
-  hero: number;
-  universe: number;
-  timeline: number;
-  projects: number;
-  manifesto: number;
-  contact: number;
-  overall: number;
-  activeCameraY: number;
-}
-
-export interface DeviceProfile {
-  tier: DeviceTier;
-  performanceTier: PerformanceTier;
-  width: number;
-  height: number;
-  dpr: [number, number];
-  isTouch: boolean;
-  prefersReducedMotion: boolean;
-  particleMultiplier: number;
-  reflectorResolution: number;
-  reflectorBlur: [number, number];
-  multisampling: number;
-  enableReflector: boolean;
-  enablePostprocessing: boolean;
-  enableCustomCursor: boolean;
-  maxOrbitCount: number;
 }

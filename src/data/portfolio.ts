@@ -5,17 +5,10 @@ import type {
   EducationItem,
   InvolvementItem,
   Milestone,
-  NavSection,
   Project,
   Technology,
   TimelineCategory,
 } from '@/types';
-
-const TWO_PI = Math.PI * 2;
-
-function angleAt(index: number, total: number, offset = 0): number {
-  return (index / total) * TWO_PI + offset;
-}
 
 export const PROFILE = {
   brandName: 'Anirudh Rishi',
@@ -38,11 +31,6 @@ export const PROFILE = {
   philosophy: ['FULL-STACK', 'ALGORITHMS', 'OPTIMIZATION', 'REAL IMPACT'] as const,
   projectsSubtitles: ['OPTIMIZATION', 'MULTILINGUAL', 'GAMIFICATION', 'REST APIS'] as const,
   portraits: {
-    cutout: '/me/aryan-cutout.png',
-    silhouette: '/me/aryan-silhouette.png',
-    floatingBack: '/me/aryan-floating-back.png',
-    floatingSide: '/me/aryan-floating-side.png',
-    dragonSnake: '/me/dragon-snake.png',
     anirudh: '/assets/anirudh-portrait.png',
   },
   seo: {
@@ -63,32 +51,12 @@ export const ABOUT_CONTENT = {
   ] as const,
 };
 
-/**
- * Spatial chamber Y offsets inside the continuous 3D exhibition world.
- */
-export const CHAMBER_Y = {
-  hero: 0,
-  universe: -28,
-  timeline: -56,
-  projects: -84,
-  manifesto: -112,
-  contact: -140,
-} as const;
-
-export const NAV_SECTIONS: NavSection[] = [
-  { id: 'about', number: '02', label: 'About' },
-  { id: 'universe', number: '03', label: 'Tech' },
-  { id: 'timeline', number: '04', label: 'Timeline' },
-  { id: 'projects', number: '05', label: 'Projects' },
-  { id: 'contact', number: '06', label: 'Contact' },
-];
-
 export const ALL_SECTION_IDS = [
   'hero',
+  'about',
   'universe',
   'timeline',
   'projects',
-  'about',
   'contact',
 ] as const;
 
@@ -114,7 +82,7 @@ export const TIMELINE_FILTERS: { id: TimelineCategory; label: string }[] = [
 ];
 
 /**
- * Seven verified projects in Anirudh Rishi's portfolio.
+ * Six verified projects in Anirudh Rishi's portfolio.
  */
 export const PROJECTS: Project[] = [
   {
@@ -138,6 +106,7 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://routinehub-five.vercel.app/',
     githubUrl: 'https://github.com/AnirudhJha982',
     accentColor: '#38BDF8',
+    previewImage: '/projects/vetogrid.jpg',
     previewKind: 'vetogrid',
   },
   {
@@ -160,6 +129,7 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://mandi-marg.vercel.app/en',
     githubUrl: 'https://github.com/AnirudhJha982/Mandi-Marg',
     accentColor: '#7DD3FC',
+    previewImage: '/projects/mandi-marg.jpg',
     previewKind: 'mandi-marg',
   },
   {
@@ -183,6 +153,7 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://journix-iota.vercel.app/',
     githubUrl: 'https://github.com/AnirudhJha982/To-Do',
     accentColor: '#BAE6FD',
+    previewImage: '/projects/journix.jpg',
     previewKind: 'journix',
   },
   {
@@ -206,6 +177,7 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://railway-information-system-g5xl.onrender.com/',
     githubUrl: 'https://github.com/AnirudhJha982/Railway-Information-System',
     accentColor: '#3ECF8E',
+    previewImage: '/projects/railway-information-system.png',
     previewKind: 'railway-info',
   },
   {
@@ -228,33 +200,12 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://ipl-ai-akinator-5ayt.vercel.app/',
     githubUrl: 'https://github.com/AnirudhJha982/ipl-ai-akinator',
     accentColor: '#38BDF8',
+    previewImage: '/projects/ipl-ai-akinator.jpg',
     previewKind: 'ipl-ai-akinator',
   },
   {
-    id: 'calculator',
-    indexLabel: '06',
-    title: 'Calculator',
-    category: 'Web Application',
-    tagline: 'Responsive browser calculator with clean interactive controls',
-    description:
-      'A responsive web-based calculator built to perform mathematical calculations through a simple and user-friendly interface.',
-    status: 'Live Project',
-    isMaintained: true,
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    features: [
-      'Core arithmetic operations',
-      'Responsive grid button layout',
-      'Clean and user-friendly interface',
-      'Hosted live on GitHub Pages',
-    ],
-    liveUrl: 'https://anirudhjha982.github.io/Calculator/',
-    githubUrl: 'https://github.com/AnirudhJha982/Calculator',
-    accentColor: '#7DD3FC',
-    previewKind: 'calculator',
-  },
-  {
     id: 'access-route',
-    indexLabel: '07',
+    indexLabel: '06',
     title: 'AccessRoute — Accessibility-Aware Navigation',
     category: 'AI & Accessibility',
     attribution: 'Collaborative Project',
@@ -274,6 +225,7 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://access-route-mocha.vercel.app/',
     githubUrl: 'https://github.com/codingharsh13-web/AccessRoute-',
     accentColor: '#3ECF8E',
+    previewImage: '/projects/access-route.jpg',
     previewKind: 'access-route',
   },
 ];
@@ -640,8 +592,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Practiced across B.Tech CSE coursework, data structures, and algorithmic problem solving.',
     verifiedProjects: ['Data Structures & Algorithms', 'B.Tech CSE Foundations'],
-    orbitLayer: 0,
-    orbitAngle: angleAt(0, 9, 0.1),
   },
   {
     id: 'python',
@@ -655,8 +605,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Powers constraint-based timetable optimization in VetoGrid and RESTful backend logic in Railway Information System.',
     verifiedProjects: ['VetoGrid', 'Railway Information System'],
-    orbitLayer: 0,
-    orbitAngle: angleAt(1, 9, 0.1),
   },
   {
     id: 'java',
@@ -670,8 +618,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Reinforced through Java Jumpstart — GDG On Campus and core OOP practice.',
     verifiedProjects: ['Java Jumpstart — GDG On Campus', 'Core OOP & DSA'],
-    orbitLayer: 1,
-    orbitAngle: angleAt(0, 10, 0.35),
   },
   {
     id: 'javascript',
@@ -685,8 +631,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Used across frontend web development, Flask client scripts, and Node.js backend workflows.',
     verifiedProjects: ['Railway Information System', 'CSI HIT Web Team'],
-    orbitLayer: 1,
-    orbitAngle: angleAt(1, 10, 0.35),
   },
   {
     id: 'typescript',
@@ -700,8 +644,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Core language across Next.js App Router applications, Prisma schemas, and Mongoose workflows.',
     verifiedProjects: ['VetoGrid', 'Mandi Marg', 'JOURNIX'],
-    orbitLayer: 0,
-    orbitAngle: angleAt(2, 9, 0.1),
   },
   {
     id: 'sql',
@@ -715,8 +657,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Applied across relational database workflows with MySQL, PostgreSQL, and SQLite.',
     verifiedProjects: ['JOURNIX', 'Database Management'],
-    orbitLayer: 2,
-    orbitAngle: angleAt(0, 9, 0.6),
   },
 
   // FRONTEND (4)
@@ -732,8 +672,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Used in server-rendered Flask templates and modern responsive web interfaces.',
     verifiedProjects: ['Railway Information System', 'CSI HIT Web Team'],
-    orbitLayer: 2,
-    orbitAngle: angleAt(1, 9, 0.6),
   },
   {
     id: 'css',
@@ -747,8 +685,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Applied across multi-device layouts in web apps and CSI team contributions.',
     verifiedProjects: ['Railway Information System', 'CSI HIT Web Team'],
-    orbitLayer: 2,
-    orbitAngle: angleAt(2, 9, 0.6),
   },
   {
     id: 'react',
@@ -762,8 +698,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Powers interactive task flows, gamified UI state, and modern React components.',
     verifiedProjects: ['JOURNIX', 'VetoGrid', 'Mandi Marg'],
-    orbitLayer: 0,
-    orbitAngle: angleAt(3, 9, 0.1),
   },
   {
     id: 'nextjs',
@@ -777,8 +711,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Backbone of VetoGrid, Mandi Marg (23 languages), and JOURNIX.',
     verifiedProjects: ['VetoGrid', 'Mandi Marg', 'JOURNIX'],
-    orbitLayer: 0,
-    orbitAngle: angleAt(4, 9, 0.1),
   },
 
   // BACKEND (4)
@@ -794,8 +726,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Runs full-stack JavaScript/TypeScript servers, API routes, and database integrations.',
     verifiedProjects: ['Mandi Marg', 'JOURNIX', 'VetoGrid'],
-    orbitLayer: 0,
-    orbitAngle: angleAt(5, 9, 0.1),
   },
   {
     id: 'expressjs',
@@ -809,8 +739,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Used to build modular server endpoints and HTTP request pipelines.',
     verifiedProjects: ['Backend API Services', 'REST APIs'],
-    orbitLayer: 1,
-    orbitAngle: angleAt(2, 10, 0.35),
   },
   {
     id: 'flask',
@@ -824,8 +752,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Powers the Railway Information System backend for PNR status, train queries, and ticket PDFs.',
     verifiedProjects: ['Railway Information System'],
-    orbitLayer: 1,
-    orbitAngle: angleAt(3, 10, 0.35),
   },
   {
     id: 'rest-apis',
@@ -839,8 +765,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Applied to retrieve real-time railway/PNR data and connect Next.js frontends with database backends.',
     verifiedProjects: ['Railway Information System', 'Mandi Marg', 'VetoGrid'],
-    orbitLayer: 1,
-    orbitAngle: angleAt(4, 10, 0.35),
   },
 
   // DATABASES (5)
@@ -856,8 +780,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Stores user records, authentication details, and regional farmer workflows in Mandi Marg.',
     verifiedProjects: ['Mandi Marg'],
-    orbitLayer: 0,
-    orbitAngle: angleAt(6, 9, 0.1),
   },
   {
     id: 'mysql',
@@ -871,8 +793,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Used for relational modeling, joins, and database management fundamentals.',
     verifiedProjects: ['Database Management', 'SQL Workflows'],
-    orbitLayer: 2,
-    orbitAngle: angleAt(3, 9, 0.6),
   },
   {
     id: 'sqlite',
@@ -886,8 +806,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Persists tasks, user authentication, XP progression, and rewards in JOURNIX.',
     verifiedProjects: ['JOURNIX'],
-    orbitLayer: 1,
-    orbitAngle: angleAt(5, 10, 0.35),
   },
   {
     id: 'postgresql',
@@ -901,8 +819,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Used alongside SQL and Prisma for scalable relational data architectures.',
     verifiedProjects: ['Database Management', 'Full-Stack Web Apps'],
-    orbitLayer: 2,
-    orbitAngle: angleAt(4, 9, 0.6),
   },
   {
     id: 'prisma',
@@ -916,8 +832,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Connects Next.js API routes cleanly with SQLite in JOURNIX.',
     verifiedProjects: ['JOURNIX'],
-    orbitLayer: 1,
-    orbitAngle: angleAt(6, 10, 0.35),
   },
 
   // TOOLS & PLATFORMS (5)
@@ -933,8 +847,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Core development environment across academic, hackathon, and personal builds.',
     verifiedProjects: ['VetoGrid', 'Mandi Marg', 'JOURNIX', 'Railway Information System'],
-    orbitLayer: 2,
-    orbitAngle: angleAt(5, 9, 0.6),
   },
   {
     id: 'antigravity-ide',
@@ -948,8 +860,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Used in modern full-stack iteration and rapid prototyping workflows.',
     verifiedProjects: ['Full-Stack Development', 'AI-Assisted Workflows'],
-    orbitLayer: 0,
-    orbitAngle: angleAt(7, 9, 0.1),
   },
   {
     id: 'git',
@@ -963,8 +873,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Used daily across personal builds, hackathon teams, and CSI web projects.',
     verifiedProjects: ['All Repositories', 'CSI HIT Web Team'],
-    orbitLayer: 1,
-    orbitAngle: angleAt(7, 10, 0.35),
   },
   {
     id: 'github',
@@ -979,8 +887,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Hosts repositories including Mandi-Marg, To-Do (JOURNIX), and Railway-Information-System.',
     verifiedProjects: ['Mandi Marg', 'JOURNIX', 'Railway Information System', 'VetoGrid'],
-    orbitLayer: 0,
-    orbitAngle: angleAt(8, 9, 0.1),
   },
   {
     id: 'vercel',
@@ -994,8 +900,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Hosts live deployments of VetoGrid, Mandi Marg, and JOURNIX.',
     verifiedProjects: ['VetoGrid', 'Mandi Marg', 'JOURNIX'],
-    orbitLayer: 1,
-    orbitAngle: angleAt(8, 10, 0.35),
   },
 
   // CORE CONCEPTS (4)
@@ -1011,8 +915,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Applied in constraint modeling, scheduling optimization, and coding challenges.',
     verifiedProjects: ['VetoGrid', 'Competitive & Hackathon Problem Solving'],
-    orbitLayer: 1,
-    orbitAngle: angleAt(9, 10, 0.35),
   },
   {
     id: 'problem-solving',
@@ -1026,8 +928,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Demonstrated across campus scheduling optimization, farmer assistance, and railway tracking.',
     verifiedProjects: ['VetoGrid', 'Mandi Marg', 'Techzephyr 4.0'],
-    orbitLayer: 2,
-    orbitAngle: angleAt(6, 9, 0.6),
   },
   {
     id: 'dbms',
@@ -1041,8 +941,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Practiced with MongoDB/Mongoose, Prisma/SQLite, MySQL, and PostgreSQL.',
     verifiedProjects: ['Mandi Marg', 'JOURNIX'],
-    orbitLayer: 2,
-    orbitAngle: angleAt(7, 9, 0.6),
   },
   {
     id: 'api-integration',
@@ -1056,8 +954,6 @@ export const TECHNOLOGIES: Technology[] = [
     technicalContext:
       'Implemented in Railway Information System for live PNR and train status retrieval.',
     verifiedProjects: ['Railway Information System', 'Mandi Marg'],
-    orbitLayer: 2,
-    orbitAngle: angleAt(8, 9, 0.6),
   },
 ];
 

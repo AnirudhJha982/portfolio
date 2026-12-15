@@ -1,140 +1,133 @@
 'use client';
 
-import React, { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import { ChevronDown, ChevronRight } from 'lucide-react';
-import { PROFILE } from '@/data/portfolio';
-import { scrollToSection } from '@/hooks/useSmoothScroll';
-
-gsap.registerPlugin(ScrollTrigger);
+import React from 'react';
+import Image from 'next/image';
+import { ArrowUpRight, ChevronDown, Mail, MapPin } from 'lucide-react';
+import { CONTACT_INFO, PROFILE, PROJECTS } from '@/data/portfolio';
+import { scrollToSection } from '@/lib/scroll-engine';
+import LogoMark from '@/components/shared/LogoMark';
 
 /**
- * Hero HUD Overlay preserving the floating glassmorphic style & fiery/ice-blue 3D ANIRUDH sculpture:
- * - Centered top "WELCOME TO MY WORLD"
- * - Left vertical column of glowing chevrons + "ANIRUDH RISHI" pill + headline/summary/action controls
- * - Minimal bottom scroll exploration prompt
+ * Clean static 2D Hero Section preserving the dark navy/cyan visual identity.
  */
 export default function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const hudRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const section = sectionRef.current;
-      const hud = hudRef.current;
-      if (!section || !hud) return;
-
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!prefersReduced) {
-        gsap.fromTo(
-          hud.querySelectorAll('[data-hero-reveal]'),
-          { opacity: 0, y: 12 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.85,
-            stagger: 0.08,
-            delay: 0.15,
-            ease: 'power3.out',
-          }
-        );
-      }
-
-      ScrollTrigger.create({
-        trigger: section,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => {
-          if (hud) {
-            const fade = Math.max(0, 1 - self.progress * 2.5);
-            hud.style.opacity = `${fade}`;
-            hud.style.transform = `translate3d(0, ${-self.progress * 24}px, 0)`;
-          }
-        },
-      });
-    },
-    { scope: sectionRef }
-  );
-
   return (
     <section
       id="hero"
-      ref={sectionRef}
       aria-label="Hero — Anirudh Rishi Portfolio"
-      className="relative min-h-[165svh] w-full"
+      className="relative w-full pb-14 pt-28 sm:pb-20 sm:pt-32"
     >
-      <h1 className="sr-only">
-        {PROFILE.brandName} — {PROFILE.professionalTitle}
-      </h1>
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
-        <div
-          ref={hudRef}
-          className="pointer-events-none relative z-20 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-4 pb-6 pt-20 sm:px-8 sm:pb-8 sm:pt-24"
-        >
-          {/* Top-center "••• WELCOME TO MY WORLD •••" */}
-          <div
-            data-hero-reveal
-            className="mt-1 flex items-center justify-center gap-3 text-center"
-          >
-            <span className="flex items-center gap-1" aria-hidden="true">
-              <span className="h-1 w-1 rounded-full bg-[#CBD5E1]/60" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-              <span className="h-2 w-2 rounded-full bg-[#F8FAFC] shadow-[0_0_8px_#38BDF8]" />
-            </span>
-            <p className="rounded-full border border-[#38BDF8]/25 bg-[rgba(6,13,31,0.88)] px-4 py-1 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#F8FAFC] backdrop-blur-md sm:text-xs">
-              {PROFILE.heroWelcome}
-            </p>
-            <span className="flex items-center gap-1" aria-hidden="true">
-              <span className="h-2 w-2 rounded-full bg-[#F8FAFC] shadow-[0_0_8px_#38BDF8]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-              <span className="h-1 w-1 rounded-full bg-[#CBD5E1]/60" />
-            </span>
-          </div>
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Identity & Primary Actions */}
+          <div className="space-y-6 lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[rgba(6,13,31,0.88)] px-3.5 py-1 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#7DD3FC]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+                {PROFILE.heroWelcome}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/20 bg-[#040814]/85 px-3 py-1 font-mono text-[10.5px] tracking-[0.06em] text-[#CBD5E1]">
+                <MapPin className="h-3 w-3 text-[#38BDF8]" />
+                {PROFILE.location}
+              </span>
+            </div>
 
-          {/* Left Glowing Chevrons only (no card/panel so 3D ANIRUDH & portrait remain unobstructed) */}
-          <div
-            data-hero-reveal
-            className="my-auto flex flex-col items-start gap-2.5 sm:pl-2"
-          >
-            <button
-              type="button"
-              onClick={() => scrollToSection('universe')}
-              aria-label="Scroll into Tech Stack"
-              data-magnetic
-              className="pointer-events-auto flex flex-col items-center gap-1 rounded-xl p-1 transition-transform hover:translate-x-0.5"
-            >
-              {[0, 1, 2, 3, 4].map((idx) => (
-                <ChevronRight
-                  key={idx}
-                  className="h-4 w-4 text-[#7DD3FC] drop-shadow-[0_0_8px_rgba(56,189,248,0.85)]"
-                  style={{ opacity: 0.45 + idx * 0.13 }}
-                />
+            <div className="space-y-3">
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#7DD3FC]">
+                {PROFILE.heroBadge} · {PROFILE.professionalTitle}
+              </p>
+              <h1 className="font-anton-display text-4xl leading-[1.03] tracking-[0.02em] text-[#F8FAFC] sm:text-6xl">
+                BUILDING DIGITAL EXPERIENCES THAT{' '}
+                <span className="text-[#38BDF8]">SOLVE REAL PROBLEMS.</span>
+              </h1>
+              <p className="max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+                {PROFILE.heroDescription}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {PROFILE.roles.map((role) => (
+                <span
+                  key={role}
+                  className="rounded-full border border-[#38BDF8]/25 bg-[rgba(6,13,31,0.88)] px-3 py-1 font-mono text-[10px] tracking-[0.1em] text-[#BAE6FD]"
+                >
+                  {role}
+                </span>
               ))}
-            </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => scrollToSection('projects')}
+                className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8] px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.08em] text-[#040814] hover:bg-[#BAE6FD]"
+              >
+                <span>EXPLORE {PROJECTS.length} PROJECTS</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+
+              <a
+                href={CONTACT_INFO.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[#040814]/90 px-4 py-2.5 font-mono text-xs tracking-[0.08em] text-[#F8FAFC] hover:border-[#38BDF8]"
+              >
+                <LogoMark src="/logos/github.svg" alt="" needsLightTreatment className="h-3.5 w-3.5" />
+                <span>GITHUB</span>
+              </a>
+
+              <a
+                href={CONTACT_INFO.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[#040814]/90 px-4 py-2.5 font-mono text-xs tracking-[0.08em] text-[#F8FAFC] hover:border-[#38BDF8]"
+              >
+                <LogoMark src="/logos/linkedin.svg" alt="" className="h-3.5 w-3.5" />
+                <span>LINKEDIN</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact')}
+                className="inline-flex items-center gap-2 rounded-full border border-[#7DD3FC]/40 bg-[#38BDF8]/12 px-4 py-2.5 font-mono text-xs tracking-[0.08em] text-[#BAE6FD] hover:bg-[#38BDF8]/22"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#38BDF8]" />
+                <span>CONTACT ME</span>
+              </button>
+            </div>
           </div>
 
-          {/* Bottom Bar: Professional Title + Scroll Trigger */}
-          <div
-            data-hero-reveal
-            className="flex flex-col items-center justify-between gap-3 sm:flex-row sm:items-end"
+          {/* Right: Static 2D Portrait Card */}
+          <div className="lg:col-span-5">
+            <div className="glass-obsidian relative mx-auto max-w-[400px] overflow-hidden rounded-3xl p-4 sm:p-5">
+              <div className="relative overflow-hidden rounded-2xl border border-[#38BDF8]/25 bg-[#040814] pt-4">
+                <Image
+                  src={PROFILE.portraits.anirudh}
+                  alt={PROFILE.brandName}
+                  width={928}
+                  height={1024}
+                  priority
+                  className="mx-auto max-h-[380px] w-auto object-contain"
+                />
+              </div>
+
+              <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-[#38BDF8]/20 pt-3 font-mono text-[10px] tracking-[0.1em]">
+                <span className="text-[#F8FAFC]">{PROFILE.brandName.toUpperCase()}</span>
+                <span className="text-[#7DD3FC]">B.TECH CSE · 2025–2029</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 flex justify-center sm:mt-12">
+          <button
+            type="button"
+            onClick={() => scrollToSection('about')}
+            className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.1em] text-[#F8FAFC] hover:border-[#38BDF8]"
           >
-            <p className="rounded-full border border-[#38BDF8]/20 bg-[rgba(6,13,31,0.88)] px-4 py-1.5 font-mono text-[10px] tracking-[0.08em] text-[#CBD5E1] backdrop-blur-md">
-              {PROFILE.roles.join(' · ')}
-            </p>
-
-            <button
-              type="button"
-              data-magnetic
-              onClick={() => scrollToSection('universe')}
-              className="glass-pill pointer-events-auto group inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.1em] text-[#F8FAFC] transition-colors hover:border-[#38BDF8]"
-            >
-              <span>SCROLL TO ENTER</span>
-              <ChevronDown className="h-3.5 w-3.5 text-[#38BDF8] transition-transform group-hover:translate-y-0.5" />
-            </button>
-          </div>
+            <span>EXPLORE PORTFOLIO</span>
+            <ChevronDown className="h-3.5 w-3.5 text-[#38BDF8]" />
+          </button>
         </div>
       </div>
     </section>
